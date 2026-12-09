@@ -1,4 +1,5 @@
-import { motion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, ExternalLink, Star } from 'lucide-react';
 import { GOOGLE_MAPS_URL } from '../utils/whatsapp';
 import { EASE_OUT, VIEWPORT_ONCE } from '../utils/motion';
@@ -16,15 +17,61 @@ const SEGMENTS = [
   'Uso residencial',
 ];
 
-const KEY_MILESTONES = [
-  { figure: '2016', label: 'Início das atividades em julho' },
-  { figure: '+60', label: 'Fornecedores parceiros' },
-  { figure: '+4.000', label: 'Clientes em todo o Brasil' },
-  { figure: '2024', label: 'Prêmio Destaque Empresarial' },
+interface Milestone {
+  label: string;
+  staticFigure?: string;
+  countTarget?: number;
+}
+
+const KEY_MILESTONES: Milestone[] = [
+  { staticFigure: '2016', label: 'Início das atividades em julho' },
+  { countTarget: 60, label: 'Fornecedores parceiros' },
+  { countTarget: 4000, label: 'Clientes em todo o Brasil' },
+  { staticFigure: '2024', label: 'Prêmio Destaque Empresarial' },
 ];
 
 interface DifferentialsProps {
   onSelectSegment?: (segment: string) => void;
+}
+
+function CountUpFigure({ target }: { target: number }) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const isInView = useInView(ref, { once: true, margin: '-40px' });
+  const shouldReduceMotion = useReducedMotion();
+  const [value, setValue] = useState<number>(shouldReduceMotion ? target : 0);
+
+  useEffect(() => {
+    if (shouldReduceMotion) {
+      setValue(target);
+      return;
+    }
+    if (!isInView) return;
+
+    let rafId = 0;
+    const duration = 900;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // Cubic ease-out
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(target * eased));
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [isInView, target, shouldReduceMotion]);
+
+  return (
+    <span ref={ref}>
+      +{value.toLocaleString('pt-BR')}
+    </span>
+  );
 }
 
 function GoogleMark() {
@@ -118,12 +165,16 @@ export function Differentials({ onSelectSegment }: DifferentialsProps) {
           </motion.div>
         </div>
 
-        {/* Typographic Milestones Strip */}
+        {/* Typographic Milestones Strip with One-Shot Count-Up on +60 & +4.000 */}
         <dl className="mt-14 lg:mt-16 pt-10 border-t border-[#0B1524]/10 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           {KEY_MILESTONES.map((item) => (
             <div key={item.label}>
               <dt className="text-[clamp(1.9rem,3vw,2.65rem)] font-semibold tracking-[-0.03em] text-[#042548] tabular-nums leading-none">
-                {item.figure}
+                {item.countTarget ? (
+                  <CountUpFigure target={item.countTarget} />
+                ) : (
+                  item.staticFigure
+                )}
               </dt>
               <dd className="mt-2.5 text-[14px] text-[#475569] leading-snug">
                 {item.label}
@@ -132,38 +183,40 @@ export function Differentials({ onSelectSegment }: DifferentialsProps) {
           ))}
         </dl>
 
-        {/* Bottom Split: Segments Served + Verified Google 5.0 Reputation Card */}
-        <div className="mt-14 lg:mt-16 pt-12 border-t border-[#0B1524]/10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        {/* Bottom Split: Highlighted Clickable Segments + Bottom-Aligned Google 5.0 Card */}
+        <div className="mt-14 lg:mt-16 pt-12 border-t border-[#0B1524]/10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
           <div className="lg:col-span-7">
             <h3 className="text-[22px] sm:text-[25px] font-semibold tracking-[-0.022em] text-[#042548]">
               Segmentos atendidos
             </h3>
-            <p className="mt-2.5 text-[14.5px] text-[#475569] leading-relaxed max-w-[54ch]">
-              Fornecimento regular e sob demanda para empresas de todos os portes e
-              clientes residenciais. Clique em um segmento para iniciar sua cotação.
+            <p className="mt-2.5 text-[14.5px] text-[#475569] leading-relaxed max-w-[56ch]">
+              Selecione o seu segmento abaixo para preencher automaticamente sua
+              solicitação de orçamento:
             </p>
 
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {SEGMENTS.map((segment) => (
                 <button
                   key={segment}
                   type="button"
                   onClick={() => onSelectSegment?.(segment)}
-                  className="btn-tactile hover-arrow-shift group text-left px-4 py-3.5 rounded-xl bg-white border border-[#0B1524]/8 hover:border-[#074C8E]/30 shadow-[0_1px_2px_rgba(11,21,36,0.03)] flex items-center justify-between gap-3 cursor-pointer"
+                  className="btn-tactile hover-arrow-shift group text-left px-4 py-3.5 rounded-xl bg-white border border-[#074C8E]/20 hover:border-[#042548] hover:bg-[#042548] shadow-[0_1px_3px_rgba(7,76,142,0.06)] flex items-center justify-between gap-3 cursor-pointer"
                 >
-                  <span className="text-[14px] font-medium text-[#0B1524] group-hover:text-[#074C8E] transition-colors">
+                  <span className="text-[14px] font-semibold text-[#042548] group-hover:text-white transition-colors">
                     {segment}
                   </span>
-                  <ArrowUpRight
-                    className="w-4 h-4 text-[#94A3B8] group-hover:text-[#074C8E] arrow-icon shrink-0 transition-colors"
-                    aria-hidden="true"
-                  />
+                  <span className="w-7 h-7 rounded-full bg-[#074C8E]/10 group-hover:bg-white/15 flex items-center justify-center shrink-0 transition-colors">
+                    <ArrowUpRight
+                      className="w-3.5 h-3.5 text-[#074C8E] group-hover:text-white arrow-icon shrink-0 transition-colors"
+                      aria-hidden="true"
+                    />
+                  </span>
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Verified Google Rating Card */}
+          {/* Verified Google Rating Card — bottom-aligned with the segments grid */}
           <div className="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-7">
             <div className="flex items-center justify-between gap-3">
               <div className="inline-flex items-center gap-2.5">

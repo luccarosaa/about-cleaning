@@ -13,15 +13,40 @@ export function Hero() {
       id="inicio"
       className="relative bg-[#F7F6F2] hero-atmosphere overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-18 lg:pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left (5 cols): Direct, confident typography without AI eyebrow clichés */}
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 items-center">
+          {/* Brand Visual First: appears on top on mobile and on the left on desktop */}
+          <div className="lg:col-span-7">
+            <motion.div
+              initial={{
+                opacity: 0,
+                clipPath: 'inset(0 0 8% 0 round 18px)',
+                transform: 'scale(1.025)',
+              }}
+              animate={{
+                opacity: 1,
+                clipPath: 'inset(0 0 0% 0 round 18px)',
+                transform: 'scale(1)',
+              }}
+              transition={{ duration: 0.7, delay: 0.04, ease: EASE_OUT }}
+              className="relative rounded-[18px] overflow-hidden bg-[#0B1524] ring-1 ring-[#0B1524]/10 shadow-[0_24px_54px_-24px_rgba(4,37,72,0.38)] aspect-[16/10] sm:aspect-[16/9.5] lg:aspect-[16/10]"
+            >
+              <img
+                src={HERO_BRAND_IMAGE}
+                alt="Marca About Cleaning em relevo azul sobre superfície arquitetônica clara"
+                className="w-full h-full object-cover object-[58%_center]"
+                fetchPriority="high"
+              />
+            </motion.div>
+          </div>
+
+          {/* Headline & Direct Conversion: appears below image on mobile and on the right on desktop */}
           <div className="lg:col-span-5">
             <motion.h1
               initial={{ opacity: 0, transform: 'translateY(14px)' }}
               animate={{ opacity: 1, transform: 'translateY(0px)' }}
-              transition={{ duration: 0.54, delay: 0, ease: EASE_OUT }}
-              className="text-[clamp(2.15rem,3.6vw,3.15rem)] leading-[1.08] tracking-[-0.03em] font-semibold text-[#042548] text-balance"
+              transition={{ duration: 0.54, delay: 0.06, ease: EASE_OUT }}
+              className="text-[clamp(2.05rem,3.4vw,3.05rem)] leading-[1.08] tracking-[-0.03em] font-semibold text-[#042548] text-balance"
             >
               Produtos e equipamentos de limpeza com padrão profissional
             </motion.h1>
@@ -29,7 +54,7 @@ export function Hero() {
             <motion.p
               initial={{ opacity: 0, transform: 'translateY(10px)' }}
               animate={{ opacity: 1, transform: 'translateY(0px)' }}
-              transition={{ duration: 0.48, delay: 0.08, ease: EASE_OUT }}
+              transition={{ duration: 0.48, delay: 0.12, ease: EASE_OUT }}
               className="mt-5 text-[16px] text-[#475569] leading-[1.65] max-w-[48ch]"
             >
               Atendemos hotéis, restaurantes, condomínios, clínicas, comércios e
@@ -39,7 +64,7 @@ export function Hero() {
             <motion.div
               initial={{ opacity: 0, transform: 'translateY(8px)' }}
               animate={{ opacity: 1, transform: 'translateY(0px)' }}
-              transition={{ duration: 0.46, delay: 0.14, ease: EASE_OUT }}
+              transition={{ duration: 0.46, delay: 0.18, ease: EASE_OUT }}
               className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
             >
               <a
@@ -71,7 +96,7 @@ export function Hero() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.45, delay: 0.22, ease: EASE_OUT }}
+              transition={{ duration: 0.45, delay: 0.24, ease: EASE_OUT }}
               className="mt-9 pt-6 border-t border-[#0B1524]/8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-[#475569]"
             >
               <div className="inline-flex items-center gap-1.5 whitespace-nowrap">
@@ -89,31 +114,6 @@ export function Hero() {
               <div className="whitespace-nowrap">
                 <span className="font-semibold text-[#0B1524]">Desde 2016</span> na serra
               </div>
-            </motion.div>
-          </div>
-
-          {/* Right (7 cols): Commanding, full-bleed architectural brand visual */}
-          <div className="lg:col-span-7">
-            <motion.div
-              initial={{
-                opacity: 0,
-                clipPath: 'inset(0 0 8% 0 round 18px)',
-                transform: 'scale(1.025)',
-              }}
-              animate={{
-                opacity: 1,
-                clipPath: 'inset(0 0 0% 0 round 18px)',
-                transform: 'scale(1)',
-              }}
-              transition={{ duration: 0.7, delay: 0.06, ease: EASE_OUT }}
-              className="relative rounded-[18px] overflow-hidden bg-[#0B1524] ring-1 ring-[#0B1524]/10 shadow-[0_24px_54px_-24px_rgba(4,37,72,0.38)] aspect-[16/10] sm:aspect-[16/9.5] lg:aspect-[16/10]"
-            >
-              <img
-                src={HERO_BRAND_IMAGE}
-                alt="Marca About Cleaning em relevo azul sobre superfície arquitetônica clara"
-                className="w-full h-full object-cover object-[58%_center]"
-                fetchPriority="high"
-              />
             </motion.div>
           </div>
         </div>

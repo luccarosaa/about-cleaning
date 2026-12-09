@@ -81,15 +81,15 @@ export function Navbar() {
           href="#inicio"
           className="inline-flex items-center gap-3 whitespace-nowrap shrink-0 group"
         >
-          <span className="relative flex items-center justify-center w-9 h-9 rounded-lg overflow-hidden ring-1 ring-[#0B1524]/10 shrink-0 shadow-[0_1px_2px_rgba(7,76,142,0.18)]">
+          <span className="relative flex items-center justify-center w-11 h-11 rounded-xl overflow-hidden bg-[#074C8E] ring-1 ring-[#0B1524]/12 shrink-0 shadow-[0_2px_6px_rgba(7,76,142,0.22)]">
             <img
               src={BRAND_ICON}
               alt="Ícone About Cleaning"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover scale-[1.28]"
             />
           </span>
           <span className="flex flex-col">
-            <span className="font-[var(--font-wordmark)] text-[17px] sm:text-[18px] font-medium tracking-[0.06em] text-[#042548] leading-none">
+            <span className="font-[var(--font-wordmark)] text-[18px] sm:text-[19px] font-medium tracking-[0.06em] text-[#042548] leading-none">
               About Cleaning
             </span>
             <span className="text-[11px] font-medium tracking-[0.04em] text-[#64748B] mt-1 leading-none">

@@ -93,25 +93,20 @@ function FlippableProductCard({
           {/* Back Face: Brand Logo Reveal */}
           <div className="flip-card-face flip-card-back surface-card rounded-2xl p-6 sm:p-7 absolute inset-0 flex flex-col justify-between bg-white">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[13px] font-medium text-[#4682B4]">
-                Marca oficial
+              <span className="text-[14px] font-semibold text-[#042548]">
+                {product.brandName}
               </span>
               <span className="text-[12px] font-medium text-[#94A3B8] tabular-nums">
                 {product.index}
               </span>
             </div>
 
-            <div className="flex-1 flex flex-col items-center justify-center py-6 px-4 text-center">
-              <div className="w-full max-w-[210px] h-24 flex items-center justify-center">
-                <img
-                  src={product.brandLogo}
-                  alt={`Logotipo oficial ${product.brandName}`}
-                  className="max-h-20 max-w-full w-auto object-contain"
-                />
-              </div>
-              <p className="mt-4 text-[14px] font-medium text-[#042548]">
-                {product.name}
-              </p>
+            <div className="flex-1 flex items-center justify-center py-4 px-2">
+              <img
+                src={product.brandLogo}
+                alt={`Logotipo oficial ${product.brandName}`}
+                className="max-h-32 sm:max-h-36 max-w-[240px] w-auto object-contain"
+              />
             </div>
 
             <div className="pt-5 border-t border-[#0B1524]/6 flex items-center justify-between gap-3">

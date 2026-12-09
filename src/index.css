@@ -83,18 +83,15 @@
 /* Gate hover lift behind fine-pointer devices only */
 @media (hover: hover) and (pointer: fine) {
   .surface-card-interactive:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     border-color: rgba(7, 76, 142, 0.28);
     box-shadow: var(--shadow-card-hover);
   }
 
-  .flip-card-wrap:hover .flip-card-front {
-    border-color: rgba(7, 76, 142, 0.3);
-    box-shadow: var(--shadow-card-hover);
-  }
-
-  .flip-card-wrap:hover {
-    transform: translateY(-3px);
+  .flip-card-wrap:hover .flip-card-front,
+  .flip-card-wrap:hover .flip-card-back {
+    border-color: rgba(7, 76, 142, 0.38);
+    box-shadow: 0 4px 12px rgba(7, 76, 142, 0.08), 0 22px 42px -18px rgba(7, 76, 142, 0.22);
   }
 
   .hover-arrow-shift:hover .arrow-icon {
@@ -106,17 +103,13 @@
   }
 }
 
-/* 3D Card Flip (Emil Kowalski CSS 3D depth) */
+/* 3D Card Flip (Emil Kowalski CSS 3D depth) — no 2D translateY on wrapper to avoid text blur */
 .flip-perspective {
-  perspective: 1200px;
+  perspective: 1400px;
 }
 
 .flip-card-wrap {
-  transition: transform 220ms var(--ease-out);
-}
-
-.flip-card-wrap:active {
-  transform: scale(0.985);
+  transition: opacity 180ms ease;
 }
 
 .flip-card-inner {
