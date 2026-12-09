@@ -17,7 +17,7 @@ export const FEATURED_BRANDS: BrandHighlight[] = [
     brandName: 'Barbarex',
     brandLogo: './assets/brands/barbarex.png',
     summary:
-      'A Água Sanitária Barbarex tem tripla ação: ela alveja, desinfecta e tem poder bactericida. Pode ser usada para desencardir roupas brancas, limpar a casa, desinfectar o quintal, os pisos da cozinha e os azulejos do banheiro. Possui Cloro Ativo.',
+      'Com Cloro Ativo e tripla ação, alveja, desinfecta e elimina bactérias. Ideal para desencardir roupas brancas, quintais, pisos da cozinha e azulejos do banheiro.',
   },
   {
     id: 'limpa-pedras-barbarex',
@@ -27,7 +27,7 @@ export const FEATURED_BRANDS: BrandHighlight[] = [
     brandName: 'Barbarex',
     brandLogo: './assets/brands/barbarex.png',
     summary:
-      'O Limpa Pedras Barbarex tem alta eficiência na remoção de sujeiras, usado para uma limpeza cotidiana. Aplique em qualquer tipo de pedra: ardósia, cimentado, pedra mineira, etc.',
+      'Desenvolvido com alta eficiência para remoção de sujeiras na limpeza cotidiana. Indicado para todos os tipos de pedra, como ardósia, cimentado e pedra mineira.',
   },
   {
     id: 'klyo-renova-inox',
@@ -37,7 +37,7 @@ export const FEATURED_BRANDS: BrandHighlight[] = [
     brandName: 'Renko',
     brandLogo: './assets/brands/renko.png',
     summary:
-      'Produto desenvolvido para restauração de brilho em peças cromadas e superfícies de aço inox. Forma uma película protetiva ao toque.',
+      'Fórmula técnica desenvolvida para restaurar o brilho natural de peças cromadas e superfícies de aço inox, formando uma película protetiva contra marcas ao toque.',
   },
   {
     id: 'limpa-box-deoline',
@@ -47,7 +47,7 @@ export const FEATURED_BRANDS: BrandHighlight[] = [
     brandName: 'Deoline',
     brandLogo: './assets/brands/deoline.svg',
     summary:
-      'O Limpa Box Deoline é ideal para limpeza e remoção de oleosidade e sujeiras formadas por resíduos de sabonete e shampoo. Indicado para limpeza de vidros, espelhos e paredes do banheiro. Com ação hidrorrepelente, seu brilho e limpeza duram por muito mais tempo.',
+      'Remove oleosidade e resíduos de sabonete e shampoo em vidros, espelhos e paredes do banheiro. Sua ação hidrorrepelente mantém o brilho e a limpeza por mais tempo.',
   },
   {
     id: 'limpa-vidros-veja-vidrex',
@@ -57,7 +57,7 @@ export const FEATURED_BRANDS: BrandHighlight[] = [
     brandName: 'Veja',
     brandLogo: './assets/brands/veja.png',
     summary:
-      'A Linha Veja® Vidrex deixa vidros, vitrines, espelhos ou acrílicos limpos e brilhantes. Basta aplicar e passar o pano, que todas as sujeiras e resíduos somem com pouco esforço.',
+      'A Linha Veja® Vidrex deixa vidros, vitrines, espelhos e acrílicos limpos e brilhantes. Basta aplicar e passar o pano para remover sujeiras e resíduos sem esforço.',
   },
   {
     id: 'cloro-gel-barbarex',
@@ -67,6 +67,6 @@ export const FEATURED_BRANDS: BrandHighlight[] = [
     brandName: 'Barbarex',
     brandLogo: './assets/brands/barbarex.png',
     summary:
-      'O Cloro Gel Barbarex possui grande poder de limpeza, tira limo, perfuma, desinfecta e elimina os germes (99%) e além de tudo isso, deixa a casa perfumada. Sua textura em gel não respinga o que evita manchas. Tudo isso com muita praticidade e economia.',
+      'Tira limo, perfuma, desinfecta e elimina 99% dos germes com praticidade e economia. Sua textura em gel não respinga, evitando manchas durante a aplicação.',
   },
 ];

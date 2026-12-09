@@ -62,7 +62,7 @@ function FlippableProductCard({
                 {product.name}
               </h3>
 
-              <p className="mt-3 text-[14.5px] text-[#475569] leading-[1.65] line-clamp-4 min-h-[6.6em]">
+              <p className="mt-3 text-[14.5px] text-[#475569] leading-[1.65] min-h-[6.6em]">
                 {product.summary}
               </p>
             </div>
