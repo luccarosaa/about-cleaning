@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { EASE_DRAWER, EASE_OUT } from '../utils/motion';
 
-const BRAND_ICON = './assets/aistudio/qt_q_95_81857992.webp';
+const BRAND_ICON = './assets/brand-monogram.jpg';
 
 const NAV_LINKS = [
   { id: 'inicio', label: 'Início', href: '#inicio' },
@@ -76,7 +76,7 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-18 flex items-center justify-between gap-6">
-        {/* Zone 1: Official icon + refined wordmark */}
+        {/* Zone 1: Official AC monogram + refined wordmark */}
         <a
           href="#inicio"
           className="inline-flex items-center gap-3 whitespace-nowrap shrink-0 group"
@@ -84,8 +84,8 @@ export function Navbar() {
           <span className="relative flex items-center justify-center w-11 h-11 rounded-xl overflow-hidden bg-[#074C8E] ring-1 ring-[#0B1524]/12 shrink-0 shadow-[0_2px_6px_rgba(7,76,142,0.22)]">
             <img
               src={BRAND_ICON}
-              alt="Ícone About Cleaning"
-              className="w-full h-full object-cover scale-[1.28]"
+              alt="Monograma About Cleaning"
+              className="w-full h-full object-cover"
             />
           </span>
           <span className="flex flex-col">

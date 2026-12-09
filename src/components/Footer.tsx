@@ -8,7 +8,7 @@ import {
   getGeneralQuoteUrl,
 } from '../utils/whatsapp';
 
-const BRAND_ICON = './assets/aistudio/qt_q_95_81857992.webp';
+const BRAND_ICON = './assets/brand-monogram.jpg';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -20,10 +20,10 @@ export function Footer() {
           {/* Brand summary */}
           <div className="md:col-span-5 space-y-4">
             <a href="#inicio" className="inline-flex items-center gap-3">
-              <span className="w-9 h-9 rounded-lg overflow-hidden ring-1 ring-white/20 shrink-0">
+              <span className="w-10 h-10 rounded-xl overflow-hidden ring-1 ring-white/20 shrink-0">
                 <img
                   src={BRAND_ICON}
-                  alt="Ícone About Cleaning"
+                  alt="Monograma About Cleaning"
                   className="w-full h-full object-cover"
                 />
               </span>
