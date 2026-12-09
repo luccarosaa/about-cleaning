@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight, ExternalLink, RotateCw, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, BadgeCheck, ExternalLink, RotateCw, ShieldCheck } from 'lucide-react';
 import { BrandHighlight, FEATURED_BRANDS } from '../data/products';
 import { MERCADO_LIVRE_URL, getBrandQuoteUrl } from '../utils/whatsapp';
 import { EASE_OUT, VIEWPORT_ONCE } from '../utils/motion';
@@ -144,11 +144,20 @@ export function ProductCatalog() {
       className="bg-[#EFECE6]/55 border-y border-[#0B1524]/8 py-20 lg:py-28"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Clean Section Header (filter removed as requested) */}
+        {/* Header with Quality Seal on the left of Produtos em destaque */}
         <div className="max-w-2xl">
-          <h2 className="text-[clamp(1.85rem,3vw,2.55rem)] leading-[1.12] tracking-[-0.028em] font-semibold text-[#042548] text-balance">
-            Produtos em destaque
-          </h2>
+          <div className="flex flex-wrap items-center gap-3.5">
+            <span
+              aria-label="Selo de Qualidade — Linhas Profissionais"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#074C8E]/20 text-[12.5px] font-semibold text-[#042548] shadow-[0_1px_2px_rgba(11,21,36,0.04)] shrink-0"
+            >
+              <BadgeCheck className="w-4 h-4 text-[#074C8E] shrink-0" aria-hidden="true" />
+              <span>Qualidade certificada</span>
+            </span>
+            <h2 className="text-[clamp(1.85rem,3vw,2.55rem)] leading-[1.12] tracking-[-0.028em] font-semibold text-[#042548] text-balance">
+              Produtos em destaque
+            </h2>
+          </div>
           <p className="mt-3 text-[15.5px] text-[#475569] leading-[1.65] max-w-[58ch]">
             Trabalhamos com mais de 60 fornecedores parceiros. Clique em qualquer item
             para conhecer a marca oficial ou consulte condições especiais para compra.

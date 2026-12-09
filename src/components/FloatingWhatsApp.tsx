@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { MessageCircle } from 'lucide-react';
 import { getGeneralQuoteUrl } from '../utils/whatsapp';
 import { EASE_OUT } from '../utils/motion';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function FloatingWhatsApp() {
   const [visible, setVisible] = useState(false);
@@ -42,10 +42,7 @@ export function FloatingWhatsApp() {
           }}
           className="btn-tactile fixed bottom-5 right-5 z-30 inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#042548] hover:bg-[#074C8E] text-white border border-white/12 shadow-[var(--shadow-floating)]"
         >
-          <MessageCircle
-            className="w-5 h-5 text-[#4ADE80] shrink-0"
-            aria-hidden="true"
-          />
+          <WhatsAppIcon className="w-5 h-5 text-[#4ADE80] shrink-0" />
         </motion.a>
       )}
     </AnimatePresence>

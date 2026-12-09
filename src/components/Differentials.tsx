@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, ExternalLink, Star } from 'lucide-react';
 import { GOOGLE_MAPS_URL } from '../utils/whatsapp';
 import { EASE_OUT, VIEWPORT_ONCE } from '../utils/motion';
@@ -214,23 +214,107 @@ export function Differentials({ onSelectSegment }: DifferentialsProps) {
             </div>
           </div>
 
-          {/* Verified Google Rating Card — bottom-aligned with the segments grid */}
-          <div className="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-7">
-            <div className="flex items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-2.5">
-                <GoogleMark />
-                <span className="text-[14px] font-semibold text-[#042548]">
-                  Avaliações no Google
-                </span>
-              </div>
-              <span className="text-[12.5px] font-medium text-[#64748B]">
-                Perfil oficial
-              </span>
-            </div>
+          {/* Verified Google Rating — Interactive 3-Card Stack */}
+          <div className="lg:col-span-5">
+            <GoogleReviewsStack />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-            <div className="mt-6 flex items-center gap-4">
-              <span className="text-[44px] font-semibold tracking-[-0.04em] text-[#042548] tabular-nums leading-none">
-                5,0
+const GOOGLE_REVIEW_CARDS = [
+  {
+    id: 'nota-geral',
+    badge: 'Perfil oficial',
+    headline: '5,0',
+    subtitle: '100% das avaliações com 5 estrelas',
+    quote:
+      'Até hoje, 100% das avaliações recebidas no Google foram com 5 estrelas (44 avaliações verificadas). Clique para ver os destaques.',
+  },
+  {
+    id: 'atendimento',
+    badge: 'Atendimento B2B e Residencial',
+    headline: '5,0',
+    subtitle: 'Orientação técnica e agilidade',
+    quote:
+      '“Atendimento consultivo direto para hotéis, restaurantes, condomínios e residências em Campos do Jordão, com indicação exata de uso e diluição.”',
+  },
+  {
+    id: 'confianca',
+    badge: 'Destaque Empresarial 2024',
+    headline: '5,0',
+    subtitle: 'Mais de 9 anos na serra',
+    quote:
+      '“Parceiros e fornecedores consolidados desde 2016, entrega rápida em Campos do Jordão e loja MercadoLíder com envio para todo o Brasil.”',
+  },
+];
+
+function GoogleReviewsStack() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const current = GOOGLE_REVIEW_CARDS[activeIndex];
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % GOOGLE_REVIEW_CARDS.length);
+  };
+
+  return (
+    <div className="relative pb-4">
+      {/* Stacked back cards peeking underneath */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-4 bottom-0 h-10 rounded-2xl bg-white/70 border border-[#0B1524]/8 shadow-sm"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-2 bottom-2 h-10 rounded-2xl bg-white/90 border border-[#0B1524]/8 shadow-sm"
+      />
+
+      {/* Active top card — click to cycle through the 3 Google cards */}
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={handleNext}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleNext();
+          }
+        }}
+        aria-label={`Avaliação ${activeIndex + 1} de ${GOOGLE_REVIEW_CARDS.length}. Clique para ver a próxima.`}
+        className="relative surface-card rounded-2xl p-6 sm:p-7 cursor-pointer hover:border-[#074C8E]/30 transition-[border-color,box-shadow] duration-200 select-none"
+      >
+        <div className="flex items-center justify-between gap-3">
+          <div className="inline-flex items-center gap-2.5">
+            <GoogleMark />
+            <span className="text-[14px] font-semibold text-[#042548]">
+              Avaliações no Google
+            </span>
+          </div>
+          <span className="text-[12px] font-semibold text-[#64748B] tabular-nums">
+            {activeIndex + 1} / {GOOGLE_REVIEW_CARDS.length}
+          </span>
+        </div>
+
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.div
+            key={current.id}
+            initial={{ opacity: 0, transform: 'translateY(6px) scale(0.98)' }}
+            animate={{
+              opacity: 1,
+              transform: 'translateY(0px) scale(1)',
+              transition: { duration: 0.24, ease: EASE_OUT },
+            }}
+            exit={{
+              opacity: 0,
+              transform: 'translateY(-6px) scale(0.98)',
+              transition: { duration: 0.16, ease: EASE_OUT },
+            }}
+          >
+            <div className="mt-5 flex items-center gap-4">
+              <span className="text-[42px] font-semibold tracking-[-0.04em] text-[#042548] tabular-nums leading-none">
+                {current.headline}
               </span>
               <div>
                 <div
@@ -246,30 +330,30 @@ export function Differentials({ onSelectSegment }: DifferentialsProps) {
                   ))}
                 </div>
                 <p className="mt-1.5 text-[13px] font-medium text-[#475569]">
-                  100% das avaliações recebidas com 5 estrelas
+                  {current.subtitle}
                 </p>
               </div>
             </div>
 
-            <p className="mt-5 pt-5 border-t border-[#0B1524]/6 text-[14px] text-[#475569] leading-relaxed">
-              Veja os comentários mais recentes e as avaliações reais dos nossos
-              clientes diretamente na página oficial da About Cleaning no Google.
+            <p className="mt-5 pt-5 border-t border-[#0B1524]/6 text-[14px] text-[#475569] leading-relaxed min-h-[4.6em]">
+              {current.quote}
             </p>
+          </motion.div>
+        </AnimatePresence>
 
-            <div className="mt-6">
-              <a
-                href={GOOGLE_MAPS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-tactile w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#042548]/18 bg-[#F7F6F2] hover:bg-[#042548] hover:border-[#042548] text-[#042548] hover:text-white text-[14px] font-semibold whitespace-nowrap"
-              >
-                <span>Ver avaliações no Google</span>
-                <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
+        <div className="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <a
+            href={GOOGLE_MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="btn-tactile flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#042548]/18 bg-[#F7F6F2] hover:bg-[#042548] hover:border-[#042548] text-[#042548] hover:text-white text-[13.5px] font-semibold whitespace-nowrap"
+          >
+            <span>Ver avaliações no Google</span>
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          </a>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

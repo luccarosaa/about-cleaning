@@ -1,9 +1,7 @@
 import {
-  COMPANY_ADDRESS,
   COMPANY_EMAIL,
   COMPANY_HOURS,
   FACEBOOK_URL,
-  INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
   MERCADO_LIVRE_URL,
   WHATSAPP_DISPLAY,
@@ -57,7 +55,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="hover:text-white transition-colors"
               >
-                Instagram ({INSTAGRAM_HANDLE})
+                Instagram
               </a>
               <span className="text-white/25" aria-hidden="true">
                 /
@@ -102,13 +100,12 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Essential contact details */}
+          {/* Essential contact details (address shown once at bottom bar) */}
           <div className="md:col-span-4 space-y-3.5">
             <h3 className="text-[13.5px] font-semibold text-white">
               Atendimento
             </h3>
             <ul className="space-y-2.5 text-[14px] text-white/80">
-              <li className="leading-snug">{COMPANY_ADDRESS}</li>
               <li className="tabular-nums text-white/70">{COMPANY_HOURS}</li>
               <li>
                 <a

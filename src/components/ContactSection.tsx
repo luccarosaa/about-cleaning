@@ -8,9 +8,9 @@ import {
   ExternalLink,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
 } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import {
   COMPANY_ADDRESS,
   COMPANY_EMAIL,
@@ -414,7 +414,7 @@ export function ContactSection({ prefilledSegment = null }: ContactSectionProps)
                     type="submit"
                     className="btn-tactile inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#128C4A] hover:bg-[#0E723C] text-white text-[15px] font-semibold whitespace-nowrap cursor-pointer shadow-[0_10px_22px_-10px_rgba(18,140,74,0.6)]"
                   >
-                    <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <WhatsAppIcon className="w-4 h-4 shrink-0" />
                     <span>Enviar solicitação</span>
                   </button>
                 </div>

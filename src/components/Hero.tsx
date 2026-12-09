@@ -1,7 +1,8 @@
 import { motion } from 'motion/react';
-import { ArrowDownRight, MessageCircle, Star } from 'lucide-react';
+import { ArrowDownRight, Star } from 'lucide-react';
 import { getGeneralQuoteUrl } from '../utils/whatsapp';
 import { EASE_OUT } from '../utils/motion';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 const HERO_BRAND_IMAGE = './assets/aistudio/rs_w_1240_h_620_cg_true_5156edd6.webp';
 
@@ -73,10 +74,7 @@ export function Hero() {
                 rel="noopener noreferrer"
                 className="btn-tactile inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#042548] hover:bg-[#074C8E] text-white text-[14.5px] font-semibold whitespace-nowrap shrink-0 shadow-[0_8px_20px_-8px_rgba(4,37,72,0.45)]"
               >
-                <MessageCircle
-                  className="w-4 h-4 text-[#4ADE80] shrink-0"
-                  aria-hidden="true"
-                />
+                <WhatsAppIcon className="w-4 h-4 text-[#4ADE80] shrink-0" />
                 <span>Falar no WhatsApp</span>
               </a>
 
