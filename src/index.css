@@ -1,43 +1,182 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cinzel", Georgia, ui-serif, serif;
-  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-wordmark: "Cinzel", Georgia, ui-serif, serif;
+  --font-serif: "Instrument Serif", Georgia, ui-serif, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-canvas: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-recessed: #efece6;
+  --color-ink: #0b1524;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748b;
+
   --color-brand: #074c8e;
-  --color-brand-dark: #053a6e;
+  --color-brand-deep: #042548;
   --color-brand-soft: #4682b4;
+  --color-whatsapp: #128c4a;
+  --color-whatsapp-dark: #0e723c;
+}
+
+:root {
+  /* Emil Kowalski custom easing curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --border-hairline: rgba(11, 21, 36, 0.08);
+  --border-hairline-strong: rgba(11, 21, 36, 0.14);
+  --shadow-card: 0 1px 2px rgba(11, 21, 36, 0.04), 0 10px 28px -16px rgba(11, 21, 36, 0.1);
+  --shadow-card-hover: 0 2px 6px rgba(11, 21, 36, 0.05), 0 22px 42px -18px rgba(7, 76, 142, 0.18);
+  --shadow-floating: 0 8px 24px -6px rgba(4, 37, 72, 0.28), 0 2px 6px rgba(4, 37, 72, 0.12);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: #0f172a;
-    background-color: #ffffff;
-    scroll-padding-top: 5rem;
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    scroll-padding-top: 5.5rem;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
+    letter-spacing: -0.025em;
   }
 
   :focus-visible {
-    outline: 2px solid #074c8e;
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }
 }
 
+/* Tactile press feedback — never transition: all */
+.btn-tactile {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+/* Surface card with micro-elevation */
+.surface-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 240ms var(--ease-out),
+    border-color 200ms ease,
+    box-shadow 240ms var(--ease-out);
+}
+
+/* Gate hover lift behind fine-pointer devices only */
+@media (hover: hover) and (pointer: fine) {
+  .surface-card-interactive:hover {
+    transform: translateY(-3px);
+    border-color: rgba(7, 76, 142, 0.28);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .flip-card-wrap:hover .flip-card-front {
+    border-color: rgba(7, 76, 142, 0.3);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .flip-card-wrap:hover {
+    transform: translateY(-3px);
+  }
+
+  .hover-arrow-shift:hover .arrow-icon {
+    transform: translateX(3px);
+  }
+
+  .hover-scale-subtle:hover {
+    transform: scale(1.015);
+  }
+}
+
+/* 3D Card Flip (Emil Kowalski CSS 3D depth) */
+.flip-perspective {
+  perspective: 1200px;
+}
+
+.flip-card-wrap {
+  transition: transform 220ms var(--ease-out);
+}
+
+.flip-card-wrap:active {
+  transform: scale(0.985);
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 560ms var(--ease-out);
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+.arrow-icon {
+  transition: transform 180ms var(--ease-out);
+}
+
+/* Subtle eased ambient backdrop for hero (no harsh gradient edge) */
+.hero-atmosphere {
+  background-image: radial-gradient(
+    ellipse 70% 55% at 78% 18%,
+    rgba(7, 76, 142, 0.075) 0%,
+    rgba(7, 76, 142, 0.04) 32%,
+    rgba(7, 76, 142, 0.014) 62%,
+    rgba(7, 76, 142, 0) 100%
+  );
+}
+
+/* Subtle editorial paper grain overlay (composited, non-blocking) */
+.editorial-hairline {
+  border-color: var(--border-hairline);
+}
+
+/* Reduced motion: collapse movement, preserve gentle opacity transitions */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .btn-tactile:active,
+  .flip-card-wrap:active,
+  .flip-card-wrap:hover {
+    transform: none;
+  }
+
+  .surface-card-interactive:hover {
+    transform: none;
+  }
+
+  .hover-arrow-shift:hover .arrow-icon {
+    transform: none;
   }
 }

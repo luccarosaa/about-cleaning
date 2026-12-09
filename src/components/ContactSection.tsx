@@ -1,7 +1,10 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
+  Check,
   CheckCircle2,
   Clock,
+  Copy,
   ExternalLink,
   Mail,
   MapPin,
@@ -22,18 +25,82 @@ import {
   getCustomBriefQuoteUrl,
   getGeneralQuoteUrl,
 } from '../utils/whatsapp';
+import { EASE_OUT } from '../utils/motion';
 
-const PROFILE_OPTIONS = [
-  'Empresa / Condomínio / Hotel',
-  'Uso Residencial',
-];
+const PROFILE_OPTIONS = ['Uso Comercial', 'Uso Residencial'] as const;
 
-export function ContactSection() {
+interface ContactSectionProps {
+  prefilledSegment?: string | null;
+}
+
+function CopyButton({ value, label }: { value: string; label: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard API unavailable — fail silently
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      aria-label={copied ? `${label} copiado` : `Copiar ${label}`}
+      className="btn-tactile inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#0B1524]/10 bg-[#F7F6F2] hover:bg-white hover:border-[#074C8E]/30 text-[#475569] hover:text-[#042548] shrink-0 cursor-pointer"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        {copied ? (
+          <motion.span
+            key="copied"
+            initial={{ opacity: 0, filter: 'blur(2px)', transform: 'scale(0.92)' }}
+            animate={{ opacity: 1, filter: 'blur(0px)', transform: 'scale(1)' }}
+            exit={{ opacity: 0, filter: 'blur(2px)', transform: 'scale(0.92)' }}
+            transition={{ duration: 0.16, ease: EASE_OUT }}
+            className="text-[#128C4A]"
+          >
+            <Check className="w-3.5 h-3.5" aria-hidden="true" />
+          </motion.span>
+        ) : (
+          <motion.span
+            key="copy"
+            initial={{ opacity: 0, filter: 'blur(2px)', transform: 'scale(0.92)' }}
+            animate={{ opacity: 1, filter: 'blur(0px)', transform: 'scale(1)' }}
+            exit={{ opacity: 0, filter: 'blur(2px)', transform: 'scale(0.92)' }}
+            transition={{ duration: 0.16, ease: EASE_OUT }}
+          >
+            <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </button>
+  );
+}
+
+export function ContactSection({ prefilledSegment = null }: ContactSectionProps) {
   const [name, setName] = useState('');
-  const [profile, setProfile] = useState(PROFILE_OPTIONS[0]);
+  const [profile, setProfile] = useState<string>(PROFILE_OPTIONS[0]);
   const [need, setNeed] = useState('');
   const [errors, setErrors] = useState<{ name?: string; need?: string }>({});
   const [preparedUrl, setPreparedUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!prefilledSegment) return;
+    if (prefilledSegment === 'Uso residencial') {
+      setProfile('Uso Residencial');
+    } else {
+      setProfile('Uso Comercial');
+    }
+    setNeed((prev) => {
+      if (prev.includes(prefilledSegment)) return prev;
+      const prefix = `Atendimento para ${prefilledSegment}. `;
+      return prev.trim() ? `${prefix}\n${prev}` : prefix;
+    });
+  }, [prefilledSegment]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -68,36 +135,40 @@ export function ContactSection() {
   return (
     <section
       id="contato"
-      className="bg-[#F8FAFC] border-t border-slate-200 py-16 lg:py-24"
+      className="bg-[#EFECE6]/55 border-t border-[#0B1524]/8 py-20 lg:py-28"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-[#4682B4]">Contato e Localização</p>
-          <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-semibold tracking-wide text-[#074C8E] text-balance">
-            Fale Conosco
+          <h2 className="text-[clamp(1.85rem,3vw,2.55rem)] leading-[1.12] tracking-[-0.028em] font-semibold text-[#042548] text-balance">
+            Fale diretamente com nossa equipe
           </h2>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Institutional Contact & Location Card + Real Map */}
-          <div className="lg:col-span-5 bg-white rounded-lg border border-slate-200 p-6 sm:p-7 flex flex-col justify-between">
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-stretch">
+          {/* Left: Institutional Location & Copyable Contact Details */}
+          <div className="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <h3 className="font-display text-lg font-semibold tracking-wide text-[#074C8E]">
+              <h3 className="text-[18px] font-semibold tracking-[-0.018em] text-[#042548]">
                 Onde Estamos
               </h3>
 
-              <dl className="mt-5 divide-y divide-slate-100">
-                <div className="py-3.5 flex items-start gap-3">
-                  <MapPin
-                    className="w-4 h-4 text-[#074C8E] shrink-0 mt-1"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <dt className="text-xs font-medium text-slate-500">Endereço</dt>
-                    <dd className="mt-0.5 text-sm font-medium text-[#0F172A] leading-snug">
-                      {COMPANY_ADDRESS}
-                    </dd>
+              <dl className="mt-5 divide-y divide-[#0B1524]/6">
+                <div className="py-3.5 flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-3">
+                    <MapPin
+                      className="w-4 h-4 text-[#074C8E] shrink-0 mt-1"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <dt className="text-[12.5px] font-medium text-[#64748B]">
+                        Endereço
+                      </dt>
+                      <dd className="mt-0.5 text-[14px] font-medium text-[#0B1524] leading-snug">
+                        {COMPANY_ADDRESS}
+                      </dd>
+                    </div>
                   </div>
+                  <CopyButton value={COMPANY_ADDRESS} label="endereço" />
                 </div>
 
                 <div className="py-3.5 flex items-start gap-3">
@@ -106,90 +177,100 @@ export function ContactSection() {
                     aria-hidden="true"
                   />
                   <div>
-                    <dt className="text-xs font-medium text-slate-500">Horário</dt>
-                    <dd className="mt-0.5 text-sm font-medium text-[#0F172A] tabular-nums">
+                    <dt className="text-[12.5px] font-medium text-[#64748B]">
+                      Horário
+                    </dt>
+                    <dd className="mt-0.5 text-[14px] font-medium text-[#0B1524] tabular-nums">
                       {COMPANY_HOURS}
                     </dd>
                   </div>
                 </div>
 
-                <div className="py-3.5 flex items-start gap-3">
-                  <Phone
-                    className="w-4 h-4 text-[#074C8E] shrink-0 mt-1"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <dt className="text-xs font-medium text-slate-500">
-                      Telefone / WhatsApp
-                    </dt>
-                    <dd className="mt-0.5">
-                      <a
-                        href={getGeneralQuoteUrl('Contato')}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm font-semibold text-[#074C8E] hover:text-[#053A6E] transition-colors tabular-nums"
-                      >
-                        {WHATSAPP_DISPLAY}
-                      </a>
-                    </dd>
+                <div className="py-3.5 flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-3">
+                    <Phone
+                      className="w-4 h-4 text-[#074C8E] shrink-0 mt-1"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <dt className="text-[12.5px] font-medium text-[#64748B]">
+                        Telefone / WhatsApp
+                      </dt>
+                      <dd className="mt-0.5">
+                        <a
+                          href={getGeneralQuoteUrl('Contato')}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[14.5px] font-semibold text-[#074C8E] hover:text-[#042548] transition-colors tabular-nums"
+                        >
+                          {WHATSAPP_DISPLAY}
+                        </a>
+                      </dd>
+                    </div>
                   </div>
+                  <CopyButton value={WHATSAPP_DISPLAY} label="telefone" />
                 </div>
 
-                <div className="py-3.5 flex items-start gap-3">
-                  <Mail
-                    className="w-4 h-4 text-[#074C8E] shrink-0 mt-1"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <dt className="text-xs font-medium text-slate-500">E-mail</dt>
-                    <dd className="mt-0.5">
-                      <a
-                        href={`mailto:${COMPANY_EMAIL}`}
-                        className="text-sm font-medium text-[#0F172A] hover:text-[#074C8E] transition-colors break-all"
-                      >
-                        {COMPANY_EMAIL}
-                      </a>
-                    </dd>
+                <div className="py-3.5 flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-3 min-w-0">
+                    <Mail
+                      className="w-4 h-4 text-[#074C8E] shrink-0 mt-1"
+                      aria-hidden="true"
+                    />
+                    <div className="min-w-0">
+                      <dt className="text-[12.5px] font-medium text-[#64748B]">
+                        E-mail
+                      </dt>
+                      <dd className="mt-0.5">
+                        <a
+                          href={`mailto:${COMPANY_EMAIL}`}
+                          className="text-[14px] font-medium text-[#0B1524] hover:text-[#074C8E] transition-colors break-all"
+                        >
+                          {COMPANY_EMAIL}
+                        </a>
+                      </dd>
+                    </div>
                   </div>
+                  <CopyButton value={COMPANY_EMAIL} label="e-mail" />
                 </div>
               </dl>
 
               {/* Official Channels */}
-              <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-slate-600">
+              <div className="mt-4 pt-4 border-t border-[#0B1524]/6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12.5px] font-medium text-[#475569]">
                 <a
                   href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#074C8E] transition-colors"
+                  className="hover:text-[#042548] transition-colors"
                 >
                   Instagram ({INSTAGRAM_HANDLE})
                 </a>
-                <span className="text-slate-300" aria-hidden="true">
-                  ·
+                <span className="text-[#0B1524]/20" aria-hidden="true">
+                  /
                 </span>
                 <a
                   href={FACEBOOK_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#074C8E] transition-colors"
+                  className="hover:text-[#042548] transition-colors"
                 >
                   Facebook
                 </a>
-                <span className="text-slate-300" aria-hidden="true">
-                  ·
+                <span className="text-[#0B1524]/20" aria-hidden="true">
+                  /
                 </span>
                 <a
                   href={MERCADO_LIVRE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#074C8E] transition-colors"
+                  className="hover:text-[#042548] transition-colors"
                 >
                   Mercado Livre
                 </a>
               </div>
 
-              {/* Embedded Map */}
-              <div className="mt-5 rounded-md overflow-hidden border border-slate-200 bg-[#F8FAFC] h-44">
+              {/* Framed Google Map */}
+              <div className="mt-5 rounded-xl overflow-hidden border border-[#0B1524]/10 bg-[#F7F6F2] h-48">
                 <iframe
                   title="Localização da About Cleaning — Alameda Jonas Talaysis, 300 - Atalaia, Campos do Jordão - SP"
                   src={GOOGLE_MAPS_EMBED_URL}
@@ -205,32 +286,65 @@ export function ContactSection() {
                 href={GOOGLE_MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#074C8E] hover:bg-[#053A6E] text-white text-sm font-semibold transition-colors duration-150 whitespace-nowrap"
+                className="btn-tactile w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#042548] hover:bg-[#074C8E] text-white text-[14px] font-semibold whitespace-nowrap"
               >
                 <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Abrir rota no Google Maps</span>
-                <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-80" aria-hidden="true" />
+                <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-75" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          {/* Simplified WhatsApp Contact Form */}
-          <div className="lg:col-span-7 bg-white rounded-lg border border-slate-200 p-6 sm:p-8 flex flex-col justify-between">
+          {/* Right: Clean Quote Form */}
+          <div className="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 lg:p-9 flex flex-col justify-between">
             <div>
-              <h3 className="font-display text-lg font-semibold tracking-wide text-[#074C8E]">
-                Envie uma Mensagem
+              <h3 className="text-[18px] font-semibold tracking-[-0.018em] text-[#042548]">
+                Solicite uma Cotação
               </h3>
-              <p className="mt-1.5 text-sm text-slate-600">
-                Preencha os campos abaixo para iniciar o atendimento direto no nosso WhatsApp.
+              <p className="mt-1.5 text-[14.5px] text-[#475569] leading-relaxed">
+                Preencha os campos abaixo para iniciar o atendimento já estruturado com
+                a nossa equipe.
               </p>
 
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+                {/* Clean, simple segmented selector: Uso Comercial vs Uso Residencial */}
+                <div>
+                  <span className="block text-[13px] font-semibold text-[#042548] mb-2">
+                    Tipo de atendimento
+                  </span>
+                  <div
+                    role="radiogroup"
+                    aria-label="Tipo de atendimento"
+                    className="inline-grid grid-cols-2 w-full sm:w-auto gap-1 p-1 rounded-full bg-[#EFECE6] border border-[#0B1524]/8"
+                  >
+                    {PROFILE_OPTIONS.map((option) => {
+                      const active = profile === option;
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          onClick={() => setProfile(option)}
+                          className={`btn-tactile px-5 py-2 rounded-full text-[13.5px] font-semibold cursor-pointer whitespace-nowrap ${
+                            active
+                              ? 'bg-[#042548] text-white shadow-[0_2px_8px_-2px_rgba(4,37,72,0.35)]'
+                              : 'text-[#475569] hover:text-[#042548]'
+                          }`}
+                        >
+                          {option}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 <div>
                   <label
                     htmlFor="quote-name"
-                    className="block text-sm font-semibold text-[#0F172A] mb-1.5"
+                    className="block text-[13px] font-semibold text-[#042548] mb-2"
                   >
-                    Nome
+                    Nome ou empresa
                   </label>
                   <input
                     id="quote-name"
@@ -240,20 +354,20 @@ export function ContactSection() {
                       setName(e.target.value);
                       if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                     }}
-                    placeholder="Seu nome ou nome da empresa"
+                    placeholder="Seu nome ou nome do estabelecimento"
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? 'quote-name-error' : undefined}
-                    className={`w-full px-3.5 py-2.5 rounded-md bg-white border text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none transition-colors ${
+                    className={`w-full px-4 py-3 rounded-xl bg-[#F7F6F2]/65 focus:bg-white border text-[14.5px] text-[#0B1524] placeholder:text-[#94A3B8] focus:outline-none transition-[border-color,background-color] duration-150 ${
                       errors.name
                         ? 'border-red-500 focus:border-red-600'
-                        : 'border-slate-300 focus:border-[#074C8E]'
+                        : 'border-[#0B1524]/12 focus:border-[#074C8E]'
                     }`}
                   />
                   {errors.name && (
                     <p
                       id="quote-name-error"
                       role="alert"
-                      className="mt-1.5 text-xs font-medium text-red-600"
+                      className="mt-1.5 text-[12.5px] font-medium text-red-600"
                     >
                       {errors.name}
                     </p>
@@ -262,29 +376,8 @@ export function ContactSection() {
 
                 <div>
                   <label
-                    htmlFor="quote-profile"
-                    className="block text-sm font-semibold text-[#0F172A] mb-1.5"
-                  >
-                    Tipo de atendimento
-                  </label>
-                  <select
-                    id="quote-profile"
-                    value={profile}
-                    onChange={(e) => setProfile(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-md bg-white border border-slate-300 text-sm text-[#0F172A] focus:border-[#074C8E] focus:outline-none transition-colors"
-                  >
-                    {PROFILE_OPTIONS.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label
                     htmlFor="quote-need"
-                    className="block text-sm font-semibold text-[#0F172A] mb-1.5"
+                    className="block text-[13px] font-semibold text-[#042548] mb-2"
                   >
                     O que você precisa?
                   </label>
@@ -299,66 +392,102 @@ export function ContactSection() {
                     placeholder="Informe os produtos, marcas ou volumes que gostaria de cotar..."
                     aria-invalid={Boolean(errors.need)}
                     aria-describedby={errors.need ? 'quote-need-error' : undefined}
-                    className={`w-full px-3.5 py-2.5 rounded-md bg-white border text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none transition-colors resize-y ${
+                    className={`w-full px-4 py-3 rounded-xl bg-[#F7F6F2]/65 focus:bg-white border text-[14.5px] text-[#0B1524] placeholder:text-[#94A3B8] focus:outline-none transition-[border-color,background-color] duration-150 resize-y ${
                       errors.need
                         ? 'border-red-500 focus:border-red-600'
-                        : 'border-slate-300 focus:border-[#074C8E]'
+                        : 'border-[#0B1524]/12 focus:border-[#074C8E]'
                     }`}
                   />
                   {errors.need && (
                     <p
                       id="quote-need-error"
                       role="alert"
-                      className="mt-1.5 text-xs font-medium text-red-600"
+                      className="mt-1.5 text-[12.5px] font-medium text-red-600"
                     >
                       {errors.need}
                     </p>
                   )}
                 </div>
 
-                <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-[#16A34A] hover:bg-[#15803D] text-white text-sm sm:text-base font-semibold transition-colors duration-150 whitespace-nowrap cursor-pointer"
+                    className="btn-tactile inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#128C4A] hover:bg-[#0E723C] text-white text-[15px] font-semibold whitespace-nowrap cursor-pointer shadow-[0_10px_22px_-10px_rgba(18,140,74,0.6)]"
                   >
-                    <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
-                    <span>Enviar pelo WhatsApp</span>
+                    <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Enviar solicitação</span>
                   </button>
 
-                  <p className="text-xs text-slate-500 tabular-nums">
-                    WhatsApp: {WHATSAPP_DISPLAY}
+                  <p className="text-[12.5px] text-[#64748B] tabular-nums">
+                    Atendimento direto: {WHATSAPP_DISPLAY}
                   </p>
                 </div>
               </form>
 
-              {preparedUrl && (
-                <div
-                  role="status"
-                  className="mt-5 p-4 rounded-md bg-[#F8FAFC] border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                >
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="w-5 h-5 text-[#16A34A] shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <div className="text-xs sm:text-sm text-slate-700">
-                      <p className="font-semibold text-[#0F172A]">Mensagem pronta</p>
-                      <p className="text-slate-600">
-                        Se o WhatsApp não abriu automaticamente, clique ao lado.
-                      </p>
-                    </div>
-                  </div>
-                  <a
-                    href={preparedUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-md bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+              <AnimatePresence>
+                {preparedUrl && (
+                  <motion.div
+                    key="prepared-whatsapp-status"
+                    initial={{ opacity: 0, transform: 'scale(0.96) translateY(6px)' }}
+                    animate={{
+                      opacity: 1,
+                      transform: 'scale(1) translateY(0px)',
+                      transition: { duration: 0.24, ease: EASE_OUT },
+                    }}
+                    exit={{
+                      opacity: 0,
+                      transform: 'scale(0.97)',
+                      transition: { duration: 0.16, ease: EASE_OUT },
+                    }}
+                    role="status"
+                    className="mt-6 p-4 rounded-xl bg-[#F7F6F2] border border-[#128C4A]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
-                    <span>Abrir WhatsApp</span>
-                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
-                </div>
-              )}
+                    <div className="flex items-start gap-2.5">
+                      <CheckCircle2
+                        className="w-5 h-5 text-[#128C4A] shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <div className="text-[13.5px] text-[#334155]">
+                        <p className="font-semibold text-[#042548]">Mensagem pronta</p>
+                        <p className="text-[#475569]">
+                          Se o WhatsApp não abriu automaticamente, clique ao lado.
+                        </p>
+                      </div>
+                    </div>
+                    <a
+                      href={preparedUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-tactile inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#128C4A] hover:bg-[#0E723C] text-white text-[12.5px] font-semibold whitespace-nowrap shrink-0"
+                    >
+                      <span>Abrir WhatsApp</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Concise process footer to balance card rhythm */}
+            <div className="mt-8 pt-6 border-t border-[#0B1524]/6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-[12.5px]">
+              <div>
+                <p className="font-semibold text-[#042548] tabular-nums">01 · Envio rápido</p>
+                <p className="mt-0.5 text-[#64748B] leading-snug">
+                  Sua solicitação já chega organizada no atendimento.
+                </p>
+              </div>
+              <div>
+                <p className="font-semibold text-[#042548] tabular-nums">02 · Consultoria</p>
+                <p className="mt-0.5 text-[#64748B] leading-snug">
+                  Indicamos diluições e condições por volume.
+                </p>
+              </div>
+              <div>
+                <p className="font-semibold text-[#042548] tabular-nums">03 · Entrega</p>
+                <p className="mt-0.5 text-[#64748B] leading-snug">
+                  Logística ágil na serra e envio para todo o Brasil.
+                </p>
+              </div>
             </div>
           </div>
         </div>

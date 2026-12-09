@@ -1,61 +1,120 @@
-import { ArrowDown, MessageCircle } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ArrowDownRight, MessageCircle, Star } from 'lucide-react';
 import { getGeneralQuoteUrl } from '../utils/whatsapp';
+import { EASE_OUT } from '../utils/motion';
 
-const HERO_BRAND_IMAGE = '/assets/aistudio/rs_w_1240_h_620_cg_true_5156edd6.webp';
+const HERO_BRAND_IMAGE = './assets/aistudio/rs_w_1240_h_620_cg_true_5156edd6.webp';
 
 export function Hero() {
   const whatsappUrl = getGeneralQuoteUrl('Página Inicial');
 
   return (
-    <section id="inicio" className="bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+    <section
+      id="inicio"
+      className="relative bg-[#F7F6F2] hero-atmosphere overflow-x-clip"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-18 lg:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left: Clean, direct brand presentation */}
-          <div className="lg:col-span-6">
-            <p className="text-sm font-semibold text-[#4682B4]">
-              Campos do Jordão - SP · Distribuição Profissional e Residencial
-            </p>
+          {/* Left (5 cols): Direct, confident typography without AI eyebrow clichés */}
+          <div className="lg:col-span-5">
+            <motion.h1
+              initial={{ opacity: 0, transform: 'translateY(14px)' }}
+              animate={{ opacity: 1, transform: 'translateY(0px)' }}
+              transition={{ duration: 0.54, delay: 0, ease: EASE_OUT }}
+              className="text-[clamp(2.15rem,3.6vw,3.15rem)] leading-[1.08] tracking-[-0.03em] font-semibold text-[#042548] text-balance"
+            >
+              Produtos e equipamentos de limpeza com padrão profissional
+            </motion.h1>
 
-            <h1 className="mt-3 font-display text-[clamp(1.95rem,3.4vw,2.95rem)] leading-[1.18] tracking-wide font-semibold text-[#074C8E] text-balance">
-              Produtos e equipamentos de limpeza para sua empresa e residência
-            </h1>
+            <motion.p
+              initial={{ opacity: 0, transform: 'translateY(10px)' }}
+              animate={{ opacity: 1, transform: 'translateY(0px)' }}
+              transition={{ duration: 0.48, delay: 0.08, ease: EASE_OUT }}
+              className="mt-5 text-[16px] text-[#475569] leading-[1.65] max-w-[48ch]"
+            >
+              Atendemos hotéis, restaurantes, condomínios, clínicas, comércios e
+              residências em Campos do Jordão com consultoria técnica e entrega ágil.
+            </motion.p>
 
-            <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              Entre em contato conosco e conheça as vantagens de ser nosso cliente.
-              Atendemos hotéis, restaurantes, condomínios, clínicas, comércios e residências
-              com atendimento consultivo direto e entrega em Campos do Jordão.
-            </p>
-
-            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <motion.div
+              initial={{ opacity: 0, transform: 'translateY(8px)' }}
+              animate={{ opacity: 1, transform: 'translateY(0px)' }}
+              transition={{ duration: 0.46, delay: 0.14, ease: EASE_OUT }}
+              className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
+            >
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md bg-[#16A34A] hover:bg-[#15803D] text-white text-sm sm:text-base font-semibold transition-colors duration-150 whitespace-nowrap shrink-0"
+                className="btn-tactile inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#042548] hover:bg-[#074C8E] text-white text-[14.5px] font-semibold whitespace-nowrap shrink-0 shadow-[0_8px_20px_-8px_rgba(4,37,72,0.45)]"
               >
-                <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
-                <span>Solicitar Cotação pelo WhatsApp</span>
+                <MessageCircle
+                  className="w-4 h-4 text-[#4ADE80] shrink-0"
+                  aria-hidden="true"
+                />
+                <span>Falar no WhatsApp</span>
               </a>
 
               <a
                 href="#marcas"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md border border-[#074C8E]/30 bg-white hover:border-[#074C8E] text-[#074C8E] text-sm sm:text-base font-semibold transition-colors duration-150 whitespace-nowrap shrink-0"
+                className="btn-tactile hover-arrow-shift inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full border border-[#0B1524]/14 bg-white/80 hover:bg-white hover:border-[#074C8E]/40 text-[#042548] text-[14.5px] font-semibold whitespace-nowrap shrink-0"
               >
-                <span>Ver Marcas em Destaque</span>
-                <ArrowDown className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Ver marcas</span>
+                <ArrowDownRight
+                  className="w-4 h-4 text-[#074C8E] arrow-icon shrink-0"
+                  aria-hidden="true"
+                />
               </a>
-            </div>
+            </motion.div>
+
+            {/* Grounded credentials strip */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.45, delay: 0.22, ease: EASE_OUT }}
+              className="mt-9 pt-6 border-t border-[#0B1524]/8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-[#475569]"
+            >
+              <div className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                <Star
+                  className="w-3.5 h-3.5 text-[#D97706] fill-current shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="font-semibold text-[#0B1524] tabular-nums">5,0</span>
+                <span>no Google</span>
+              </div>
+              <div className="whitespace-nowrap">
+                <span className="font-semibold text-[#0B1524] tabular-nums">+60</span>{' '}
+                fornecedores
+              </div>
+              <div className="whitespace-nowrap">
+                <span className="font-semibold text-[#0B1524]">Desde 2016</span> na serra
+              </div>
+            </motion.div>
           </div>
 
-          {/* Right: Official About Cleaning architectural brand image */}
-          <div className="lg:col-span-6">
-            <div className="rounded-lg overflow-hidden border border-slate-200 bg-[#F8FAFC]">
+          {/* Right (7 cols): Commanding, full-bleed architectural brand visual */}
+          <div className="lg:col-span-7">
+            <motion.div
+              initial={{
+                opacity: 0,
+                clipPath: 'inset(0 0 8% 0 round 18px)',
+                transform: 'scale(1.025)',
+              }}
+              animate={{
+                opacity: 1,
+                clipPath: 'inset(0 0 0% 0 round 18px)',
+                transform: 'scale(1)',
+              }}
+              transition={{ duration: 0.7, delay: 0.06, ease: EASE_OUT }}
+              className="relative rounded-[18px] overflow-hidden bg-[#0B1524] ring-1 ring-[#0B1524]/10 shadow-[0_24px_54px_-24px_rgba(4,37,72,0.38)] aspect-[16/10] sm:aspect-[16/9.5] lg:aspect-[16/10]"
+            >
               <img
                 src={HERO_BRAND_IMAGE}
                 alt="Marca About Cleaning em relevo azul sobre superfície arquitetônica clara"
-                className="w-full h-full object-cover aspect-[16/10]"
+                className="w-full h-full object-cover object-[58%_center]"
+                fetchPriority="high"
               />
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

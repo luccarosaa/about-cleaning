@@ -41,7 +41,7 @@ export function getBrandQuoteUrl(brand: BrandHighlight): string {
   const lines = [
     'Olá, equipe About Cleaning!',
     '',
-    `Gostaria de consultar os produtos e condições da linha ${brand.name} (${brand.category}).`,
+    `Gostaria de consultar disponibilidade e condições para: ${brand.name}.`,
     '',
     'Aguardo o retorno. Obrigado(a)!',
   ];

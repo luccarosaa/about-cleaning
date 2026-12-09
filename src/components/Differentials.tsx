@@ -1,5 +1,9 @@
-import { ExternalLink, Star } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ArrowUpRight, ExternalLink, Star } from 'lucide-react';
 import { GOOGLE_MAPS_URL } from '../utils/whatsapp';
+import { EASE_OUT, VIEWPORT_ONCE } from '../utils/motion';
+
+const EDITORIAL_IMAGE = './assets/editorial-hospitality.jpg';
 
 const SEGMENTS = [
   'Hotéis e pousadas',
@@ -14,10 +18,14 @@ const SEGMENTS = [
 
 const KEY_MILESTONES = [
   { figure: '2016', label: 'Início das atividades em julho' },
-  { figure: '+ 60', label: 'Fornecedores parceiros' },
-  { figure: '+ 4.000', label: 'Clientes em todo o Brasil' },
+  { figure: '+60', label: 'Fornecedores parceiros' },
+  { figure: '+4.000', label: 'Clientes em todo o Brasil' },
   { figure: '2024', label: 'Prêmio Destaque Empresarial' },
 ];
+
+interface DifferentialsProps {
+  onSelectSegment?: (segment: string) => void;
+}
 
 function GoogleMark() {
   return (
@@ -42,84 +50,142 @@ function GoogleMark() {
   );
 }
 
-export function Differentials() {
+export function Differentials({ onSelectSegment }: DifferentialsProps) {
   return (
-    <section id="empresa" className="bg-white py-16 lg:py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Story Header */}
-        <div className="max-w-3xl">
-          <p className="text-sm font-semibold text-[#4682B4]">A Empresa</p>
-          <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-semibold tracking-wide text-[#074C8E] text-balance">
-            About Cleaning
-          </h2>
+    <section id="empresa" className="bg-[#F7F6F2] py-20 lg:py-28">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        {/* Top Editorial Split: Story + Architectural Hospitality Photograph */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <motion.div
+            initial={{ opacity: 0, transform: 'translateY(12px)' }}
+            whileInView={{ opacity: 1, transform: 'translateY(0px)' }}
+            viewport={VIEWPORT_ONCE}
+            transition={{ duration: 0.5, ease: EASE_OUT }}
+            className="lg:col-span-6"
+          >
+            <h2 className="text-[clamp(1.85rem,3vw,2.55rem)] leading-[1.12] tracking-[-0.028em] font-semibold text-[#042548] text-balance">
+              Mais de 9 anos sendo referência em Campos do Jordão
+            </h2>
 
-          <div className="mt-5 space-y-4 text-base text-slate-600 leading-relaxed">
-            <p>
-              Iniciamos nossas atividades em julho de 2016 e, no decorrer dos anos, mediante
-              um trabalho sério e íntegro realizado com dedicação, estabelecemos sólidas
-              parcerias com bons fornecedores e conquistamos a confiança de milhares de
-              clientes dos mais diversos segmentos empresariais — que se tornaram não apenas
-              clientes, mas também amigos e notáveis parceiros.
-            </p>
-            <p>
-              Atuamos há mais de 9 anos no mercado, consolidando a About Cleaning como a
-              maior referência do segmento em Campos do Jordão, com atendimento consultivo
-              direto, condições especiais para volume e entregas rápidas na serra e para
-              todo o Brasil.
-            </p>
-          </div>
+            <div className="mt-6 space-y-4 text-[15.5px] text-[#475569] leading-[1.7] max-w-[58ch]">
+              <p>
+                Iniciamos nossas atividades em julho de 2016 e, no decorrer dos anos,
+                mediante um trabalho sério e íntegro realizado com dedicação,
+                estabelecemos sólidas parcerias com bons fornecedores e conquistamos a
+                confiança de milhares de clientes dos mais diversos segmentos
+                empresariais — que se tornaram não apenas clientes, mas também amigos e
+                notáveis parceiros.
+              </p>
+              <p>
+                Consolidamos a About Cleaning como a maior referência do segmento na
+                serra, combinando atendimento consultivo direto, condições especiais
+                para volume e entregas ágeis em Campos do Jordão e para todo o Brasil.
+              </p>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{
+              opacity: 0,
+              clipPath: 'inset(0 0 10% 0 round 16px)',
+              transform: 'scale(1.03)',
+            }}
+            whileInView={{
+              opacity: 1,
+              clipPath: 'inset(0 0 0% 0 round 16px)',
+              transform: 'scale(1)',
+            }}
+            viewport={VIEWPORT_ONCE}
+            transition={{ duration: 0.68, ease: EASE_OUT }}
+            className="lg:col-span-6"
+          >
+            <div className="surface-card rounded-2xl p-2 sm:p-2.5 bg-white">
+              <div className="rounded-[12px] overflow-hidden aspect-[4/3] bg-[#EFECE6]">
+                <img
+                  src={EDITORIAL_IMAGE}
+                  alt="Ambiente de hotelaria em Campos do Jordão com acabamento impecável e insumos profissionais de limpeza"
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="px-3.5 pt-3 pb-1.5 flex items-center justify-between gap-4 text-[12px] text-[#64748B]">
+                <span className="font-medium text-[#042548]">
+                  Cuidado técnico para hotelaria, gastronomia e residências
+                </span>
+                <span className="tabular-nums shrink-0">Serra da Mantiqueira</span>
+              </div>
+            </div>
+          </motion.div>
         </div>
 
-        {/* Single, clean horizontal milestone row (no repetition across the rest of the site) */}
-        <dl className="mt-10 pt-8 border-t border-slate-200 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        {/* Typographic Milestones Strip */}
+        <dl className="mt-14 lg:mt-16 pt-10 border-t border-[#0B1524]/10 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           {KEY_MILESTONES.map((item) => (
             <div key={item.label}>
-              <dt className="font-display text-2xl sm:text-3xl font-semibold text-[#074C8E] tabular-nums">
+              <dt className="text-[clamp(1.9rem,3vw,2.65rem)] font-semibold tracking-[-0.03em] text-[#042548] tabular-nums leading-none">
                 {item.figure}
               </dt>
-              <dd className="mt-1 text-sm text-slate-600">{item.label}</dd>
+              <dd className="mt-2.5 text-[14px] text-[#475569] leading-snug">
+                {item.label}
+              </dd>
             </div>
           ))}
         </dl>
 
-        {/* Bottom split: Segments served + Verified Google Reviews Link Card */}
-        <div className="mt-12 pt-10 border-t border-slate-200 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Bottom Split: Segments Served + Verified Google 5.0 Reputation Card */}
+        <div className="mt-14 lg:mt-16 pt-12 border-t border-[#0B1524]/10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div className="lg:col-span-7">
-            <h3 className="font-display text-lg font-semibold tracking-wide text-[#074C8E]">
+            <h3 className="text-[22px] sm:text-[25px] font-semibold tracking-[-0.022em] text-[#042548]">
               Segmentos atendidos
             </h3>
-            <p className="mt-2 text-sm text-slate-600 leading-relaxed max-w-xl">
-              Fornecimento regular e sob demanda para empresas de todos os portes e clientes
-              residenciais em Campos do Jordão.
+            <p className="mt-2.5 text-[14.5px] text-[#475569] leading-relaxed max-w-[54ch]">
+              Fornecimento regular e sob demanda para empresas de todos os portes e
+              clientes residenciais. Clique em um segmento para iniciar sua cotação.
             </p>
-            <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-6 text-sm text-slate-700">
+
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {SEGMENTS.map((segment) => (
-                <li key={segment} className="flex items-baseline gap-2">
-                  <span className="text-[#074C8E] font-semibold shrink-0" aria-hidden="true">
-                    –
+                <button
+                  key={segment}
+                  type="button"
+                  onClick={() => onSelectSegment?.(segment)}
+                  className="btn-tactile hover-arrow-shift group text-left px-4 py-3.5 rounded-xl bg-white border border-[#0B1524]/8 hover:border-[#074C8E]/30 shadow-[0_1px_2px_rgba(11,21,36,0.03)] flex items-center justify-between gap-3 cursor-pointer"
+                >
+                  <span className="text-[14px] font-medium text-[#0B1524] group-hover:text-[#074C8E] transition-colors">
+                    {segment}
                   </span>
-                  <span>{segment}</span>
-                </li>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-[#94A3B8] group-hover:text-[#074C8E] arrow-icon shrink-0 transition-colors"
+                    aria-hidden="true"
+                  />
+                </button>
               ))}
-            </ul>
+            </div>
           </div>
 
-          {/* Verified Google Rating & Direct Reviews Link */}
-          <div className="lg:col-span-5 bg-[#F8FAFC] border border-slate-200 rounded-lg p-6">
+          {/* Verified Google Rating Card */}
+          <div className="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-7">
             <div className="flex items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-2">
+              <div className="inline-flex items-center gap-2.5">
                 <GoogleMark />
-                <span className="text-sm font-semibold text-[#0F172A]">
+                <span className="text-[14px] font-semibold text-[#042548]">
                   Avaliações no Google
                 </span>
               </div>
-              <span className="text-xs font-medium text-slate-500">Perfil oficial</span>
+              <span className="text-[12.5px] font-medium text-[#64748B]">
+                Perfil oficial
+              </span>
             </div>
 
-            <div className="mt-4 flex items-center gap-3">
-              <span className="text-3xl font-bold text-[#0F172A] tabular-nums">5,0</span>
+            <div className="mt-6 flex items-center gap-4">
+              <span className="text-[44px] font-semibold tracking-[-0.04em] text-[#042548] tabular-nums leading-none">
+                5,0
+              </span>
               <div>
-                <div className="flex items-center gap-0.5 text-[#F59E0B]" aria-label="Nota 5 de 5 estrelas">
+                <div
+                  className="flex items-center gap-1 text-[#D97706]"
+                  aria-label="Nota 5 de 5 estrelas"
+                >
                   {Array.from({ length: 5 }).map((_, index) => (
                     <Star
                       key={index}
@@ -128,23 +194,23 @@ export function Differentials() {
                     />
                   ))}
                 </div>
-                <p className="mt-0.5 text-xs text-slate-600">
+                <p className="mt-1.5 text-[13px] font-medium text-[#475569]">
                   100% das avaliações recebidas com 5 estrelas
                 </p>
               </div>
             </div>
 
-            <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-              Veja os comentários mais recentes e as avaliações reais dos nossos clientes
-              diretamente na página da About Cleaning no Google.
+            <p className="mt-5 pt-5 border-t border-[#0B1524]/6 text-[14px] text-[#475569] leading-relaxed">
+              Veja os comentários mais recentes e as avaliações reais dos nossos
+              clientes diretamente na página oficial da About Cleaning no Google.
             </p>
 
-            <div className="mt-5">
+            <div className="mt-6">
               <a
                 href={GOOGLE_MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-[#074C8E] text-[#074C8E] hover:bg-[#074C8E] hover:text-white text-sm font-semibold transition-colors duration-150 whitespace-nowrap"
+                className="btn-tactile w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#042548]/18 bg-[#F7F6F2] hover:bg-[#042548] hover:border-[#042548] text-[#042548] hover:text-white text-[14px] font-semibold whitespace-nowrap"
               >
                 <span>Ver avaliações no Google</span>
                 <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
