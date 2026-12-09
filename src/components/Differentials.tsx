@@ -260,18 +260,18 @@ function GoogleReviewsStack() {
   };
 
   return (
-    <div className="relative pb-4">
-      {/* Stacked back cards peeking underneath */}
+    <div className="relative pb-5 pt-1">
+      {/* Stacked back cards peeking underneath with physical depth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-4 bottom-0 h-10 rounded-2xl bg-white/70 border border-[#0B1524]/8 shadow-sm"
+        className="pointer-events-none absolute inset-x-5 bottom-0 h-12 rounded-2xl bg-[#EFECE6] border border-[#0B1524]/8 shadow-sm transition-transform duration-300"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-2 bottom-2 h-10 rounded-2xl bg-white/90 border border-[#0B1524]/8 shadow-sm"
+        className="pointer-events-none absolute inset-x-2.5 bottom-2.5 h-12 rounded-2xl bg-white/90 border border-[#0B1524]/10 shadow-sm transition-transform duration-300"
       />
 
-      {/* Active top card — click to cycle through the 3 Google cards */}
+      {/* Active top card — click to peel/cycle to the next card */}
       <div
         role="button"
         tabIndex={0}
@@ -283,7 +283,7 @@ function GoogleReviewsStack() {
           }
         }}
         aria-label={`Avaliação ${activeIndex + 1} de ${GOOGLE_REVIEW_CARDS.length}. Clique para ver a próxima.`}
-        className="relative surface-card rounded-2xl p-6 sm:p-7 cursor-pointer hover:border-[#074C8E]/30 transition-[border-color,box-shadow] duration-200 select-none"
+        className="relative surface-card rounded-2xl p-6 sm:p-7 cursor-pointer hover:border-[#074C8E]/35 active:scale-[0.985] transition-[border-color,box-shadow,transform] duration-150 select-none overflow-hidden"
       >
         <div className="flex items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2.5">
@@ -292,24 +292,27 @@ function GoogleReviewsStack() {
               Avaliações no Google
             </span>
           </div>
-          <span className="text-[12px] font-semibold text-[#64748B] tabular-nums">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F7F6F2] text-[12px] font-semibold text-[#475569] tabular-nums">
             {activeIndex + 1} / {GOOGLE_REVIEW_CARDS.length}
           </span>
         </div>
 
-        <AnimatePresence mode="popLayout" initial={false}>
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={current.id}
-            initial={{ opacity: 0, transform: 'translateY(6px) scale(0.98)' }}
+            initial={{
+              opacity: 0,
+              transform: 'translateX(20px) scale(0.97)',
+            }}
             animate={{
               opacity: 1,
-              transform: 'translateY(0px) scale(1)',
-              transition: { duration: 0.24, ease: EASE_OUT },
+              transform: 'translateX(0px) scale(1)',
+              transition: { duration: 0.28, ease: EASE_OUT },
             }}
             exit={{
               opacity: 0,
-              transform: 'translateY(-6px) scale(0.98)',
-              transition: { duration: 0.16, ease: EASE_OUT },
+              transform: 'translateX(-24px) rotate(-1.2deg) scale(0.96)',
+              transition: { duration: 0.18, ease: EASE_OUT },
             }}
           >
             <div className="mt-5 flex items-center gap-4">
@@ -341,7 +344,7 @@ function GoogleReviewsStack() {
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="mt-5 flex items-center justify-between gap-3">
           <a
             href={GOOGLE_MAPS_URL}
             target="_blank"
