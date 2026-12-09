@@ -226,28 +226,39 @@ export function Differentials({ onSelectSegment }: DifferentialsProps) {
 
 const GOOGLE_REVIEW_CARDS = [
   {
-    id: 'nota-geral',
-    badge: 'Perfil oficial',
-    headline: '5,0',
-    subtitle: '100% das avaliações com 5 estrelas',
+    id: 'carol-nobrega',
+    author: 'Carol Nóbrega',
+    date: 'há 3 meses',
     quote:
-      'Até hoje, 100% das avaliações recebidas no Google foram com 5 estrelas (44 avaliações verificadas). Clique para ver os destaques.',
+      '“Atendimento impecável! Destaque especial para a Joice, muito prestativa e querida! Estamos utilizando os produtos em minha pousada, e a About Cleaning oferece qualidade com preço justo! Virei cliente fiel!”',
   },
   {
-    id: 'atendimento',
-    badge: 'Atendimento B2B e Residencial',
-    headline: '5,0',
-    subtitle: 'Orientação técnica e agilidade',
+    id: 'wanessa-mello',
+    author: 'Wanessa Grazinolli Mello',
+    date: 'há 2 anos',
     quote:
-      '“Atendimento consultivo direto para hotéis, restaurantes, condomínios e residências em Campos do Jordão, com indicação exata de uso e diluição.”',
+      '“Excelente fornecedor, produtos de qualidade e com ótimos preços, funcionários super atenciosos. Vale muito a pena.”',
   },
   {
-    id: 'confianca',
-    badge: 'Destaque Empresarial 2024',
-    headline: '5,0',
-    subtitle: 'Mais de 9 anos na serra',
+    id: 'pousada-dom-alfredo',
+    author: 'Pousada Dom Alfredo José',
+    date: 'há 3 anos',
     quote:
-      '“Parceiros e fornecedores consolidados desde 2016, entrega rápida em Campos do Jordão e loja MercadoLíder com envio para todo o Brasil.”',
+      '“Ótima empresa, com atendimento eficiente, rápido e preço bom. Nos atende sempre que precisamos com rapidez.”',
+  },
+  {
+    id: 'luiz-sergio',
+    author: 'Luiz Sérgio Lopes de Souza Sanches',
+    date: 'há 3 anos',
+    quote:
+      '“A About Cleaning é a melhor empresa da região para produtos de limpeza. Sou comprador assíduo deles, produtos de boa qualidade e bons preços. Recomendo!”',
+  },
+  {
+    id: 'elza-oliveira',
+    author: 'Elza Oliveira',
+    date: 'há 2 anos',
+    quote:
+      '“Excelência no atendimento, desde o pedido até a entrega. Produtos de qualidade.”',
   },
 ];
 
@@ -264,14 +275,14 @@ function GoogleReviewsStack() {
       {/* Stacked back cards peeking underneath with physical depth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-5 bottom-0 h-12 rounded-2xl bg-[#EFECE6] border border-[#0B1524]/8 shadow-sm transition-transform duration-300"
+        className="pointer-events-none absolute inset-x-5 bottom-0 h-12 rounded-2xl bg-[#EFECE6] border border-[#0B1524]/8 shadow-sm"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-2.5 bottom-2.5 h-12 rounded-2xl bg-white/90 border border-[#0B1524]/10 shadow-sm transition-transform duration-300"
+        className="pointer-events-none absolute inset-x-2.5 bottom-2.5 h-12 rounded-2xl bg-white/90 border border-[#0B1524]/10 shadow-sm"
       />
 
-      {/* Active top card — click to peel/cycle to the next card */}
+      {/* Active top card — click to cycle through the 5 real Google reviews */}
       <div
         role="button"
         tabIndex={0}
@@ -282,14 +293,14 @@ function GoogleReviewsStack() {
             handleNext();
           }
         }}
-        aria-label={`Avaliação ${activeIndex + 1} de ${GOOGLE_REVIEW_CARDS.length}. Clique para ver a próxima.`}
+        aria-label={`Avaliação ${activeIndex + 1} de ${GOOGLE_REVIEW_CARDS.length} (${current.author}). Clique para ver a próxima.`}
         className="relative surface-card rounded-2xl p-6 sm:p-7 cursor-pointer hover:border-[#074C8E]/35 active:scale-[0.985] transition-[border-color,box-shadow,transform] duration-150 select-none overflow-hidden"
       >
         <div className="flex items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2.5">
             <GoogleMark />
             <span className="text-[14px] font-semibold text-[#042548]">
-              Avaliações no Google
+              5,0 · Avaliações no Google
             </span>
           </div>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F7F6F2] text-[12px] font-semibold text-[#475569] tabular-nums">
@@ -315,30 +326,30 @@ function GoogleReviewsStack() {
               transition: { duration: 0.18, ease: EASE_OUT },
             }}
           >
-            <div className="mt-5 flex items-center gap-4">
-              <span className="text-[42px] font-semibold tracking-[-0.04em] text-[#042548] tabular-nums leading-none">
-                {current.headline}
-              </span>
+            <div className="mt-5 flex items-center justify-between gap-3">
               <div>
-                <div
-                  className="flex items-center gap-1 text-[#D97706]"
-                  aria-label="Nota 5 de 5 estrelas"
-                >
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <Star
-                      key={index}
-                      className="w-4 h-4 fill-current"
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
-                <p className="mt-1.5 text-[13px] font-medium text-[#475569]">
-                  {current.subtitle}
+                <p className="text-[15px] font-semibold text-[#042548] leading-snug">
+                  {current.author}
                 </p>
+                <div className="mt-1 flex items-center gap-2">
+                  <div
+                    className="flex items-center gap-0.5 text-[#D97706]"
+                    aria-label="5 de 5 estrelas"
+                  >
+                    {Array.from({ length: 5 }).map((_, index) => (
+                      <Star
+                        key={index}
+                        className="w-3.5 h-3.5 fill-current"
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </div>
+                  <span className="text-[12px] text-[#64748B]">{current.date}</span>
+                </div>
               </div>
             </div>
 
-            <p className="mt-5 pt-5 border-t border-[#0B1524]/6 text-[14px] text-[#475569] leading-relaxed min-h-[4.6em]">
+            <p className="mt-4 pt-4 border-t border-[#0B1524]/6 text-[14px] text-[#334155] leading-relaxed min-h-[6.2em]">
               {current.quote}
             </p>
           </motion.div>

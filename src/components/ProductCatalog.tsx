@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight, BadgeCheck, ExternalLink, RotateCw, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, RotateCw, ShieldCheck } from 'lucide-react';
 import { BrandHighlight, FEATURED_BRANDS } from '../data/products';
 import { MERCADO_LIVRE_URL, getBrandQuoteUrl } from '../utils/whatsapp';
 import { EASE_OUT, VIEWPORT_ONCE } from '../utils/motion';
@@ -8,14 +8,71 @@ import { EASE_OUT, VIEWPORT_ONCE } from '../utils/motion';
 const MERCADO_LIVRE_LOGO = './assets/mercado-livre-logo.svg';
 const STAGGER_DELAYS = [0, 0.055, 0.1, 0.135, 0.165, 0.19];
 
+function QualitySealBadge() {
+  return (
+    <div
+      aria-label="Selo de Qualidade Garantida"
+      className="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white border border-[#074C8E]/15 shadow-[0_6px_18px_-10px_rgba(4,37,72,0.18)] shrink-0 self-start sm:self-center"
+    >
+      {/* Classic scalloped gold & navy quality medallion SVG */}
+      <svg
+        viewBox="0 0 48 52"
+        className="w-10 h-11 shrink-0"
+        aria-hidden="true"
+        fill="none"
+      >
+        {/* Ribbon tails */}
+        <path d="M17 31L13 49L20 44.5L23.5 48.5L24 33" fill="#042548" />
+        <path d="M31 31L35 49L28 44.5L24.5 48.5L24 33" fill="#074C8E" />
+        {/* Scalloped gold rosette */}
+        <path
+          d="M24 3L27.8 5.6L32.4 5L34.7 9.1L39.1 10.6L39.5 15.2L42.8 18.5L41.1 22.8L42.8 27.1L39.5 30.4L39.1 35L34.7 36.5L32.4 40.6L27.8 40L24 42.6L20.2 40L15.6 40.6L13.3 36.5L8.9 35L8.5 30.4L5.2 27.1L6.9 22.8L5.2 18.5L8.5 15.2L8.9 10.6L13.3 9.1L15.6 5L20.2 5.6L24 3Z"
+          fill="#F59E0B"
+        />
+        <circle cx="24" cy="22.8" r="12.5" fill="#042548" />
+        <circle
+          cx="24"
+          cy="22.8"
+          r="10.2"
+          stroke="#FCD34D"
+          strokeWidth="1.2"
+          strokeDasharray="2 2"
+        />
+        {/* Crisp checkmark */}
+        <path
+          d="M19 22.9L22.3 26.2L29.2 19.4"
+          stroke="#FFFFFF"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+
+      <div className="leading-tight">
+        <p className="text-[11px] font-semibold text-[#D97706] tracking-wide">
+          Qualidade
+        </p>
+        <p className="text-[14px] font-semibold text-[#042548]">
+          Garantida
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function FlippableProductCard({
   product,
   delay,
+  defaultFlippedOnDesktop,
 }: {
   product: BrandHighlight;
   delay: number;
+  defaultFlippedOnDesktop: boolean;
 }) {
-  const [flipped, setFlipped] = useState(false);
+  const [flipped, setFlipped] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return defaultFlippedOnDesktop && window.innerWidth >= 1024;
+  });
 
   const toggleFlip = () => setFlipped((prev) => !prev);
 
@@ -144,33 +201,29 @@ export function ProductCatalog() {
       className="bg-[#EFECE6]/55 border-y border-[#0B1524]/8 py-20 lg:py-28"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Header with Quality Seal on the left of Produtos em destaque */}
-        <div className="max-w-2xl">
-          <div className="flex flex-wrap items-center gap-3.5">
-            <span
-              aria-label="Selo de Qualidade — Linhas Profissionais"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#074C8E]/20 text-[12.5px] font-semibold text-[#042548] shadow-[0_1px_2px_rgba(11,21,36,0.04)] shrink-0"
-            >
-              <BadgeCheck className="w-4 h-4 text-[#074C8E] shrink-0" aria-hidden="true" />
-              <span>Qualidade certificada</span>
-            </span>
+        {/* Header with Quality Seal on the right */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="max-w-2xl">
             <h2 className="text-[clamp(1.85rem,3vw,2.55rem)] leading-[1.12] tracking-[-0.028em] font-semibold text-[#042548] text-balance">
               Produtos em destaque
             </h2>
+            <p className="mt-3 text-[15.5px] text-[#475569] leading-[1.65] max-w-[58ch]">
+              Trabalhamos com mais de 60 fornecedores parceiros. Clique em qualquer item
+              para alternar entre a descrição e a marca oficial.
+            </p>
           </div>
-          <p className="mt-3 text-[15.5px] text-[#475569] leading-[1.65] max-w-[58ch]">
-            Trabalhamos com mais de 60 fornecedores parceiros. Clique em qualquer item
-            para conhecer a marca oficial ou consulte condições especiais para compra.
-          </p>
+
+          <QualitySealBadge />
         </div>
 
-        {/* Featured Products Grid with 3D Flip */}
+        {/* Featured Products Grid — Checkerboard alternating logo/text by default on desktop */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
           {FEATURED_BRANDS.map((product, idx) => (
             <FlippableProductCard
               key={product.id}
               product={product}
               delay={STAGGER_DELAYS[idx] ?? 0.18}
+              defaultFlippedOnDesktop={idx % 2 === 0}
             />
           ))}
         </div>
