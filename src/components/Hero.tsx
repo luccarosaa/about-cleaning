@@ -4,7 +4,7 @@ import { getGeneralQuoteUrl } from '../utils/whatsapp';
 import { EASE_OUT } from '../utils/motion';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
-const HERO_BRAND_IMAGE = './assets/aistudio/rs_w_1240_h_620_cg_true_5156edd6.webp';
+const HERO_BRAND_IMAGE = './assets/hero-storefront.jpg';
 
 export function Hero() {
   const whatsappUrl = getGeneralQuoteUrl('Página Inicial');
@@ -14,28 +14,28 @@ export function Hero() {
       id="inicio"
       className="relative bg-[#F7F6F2] hero-atmosphere overflow-x-clip lg:min-h-[calc(100vh-4.5rem)] lg:flex lg:items-center"
     >
-      <div className="w-full max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 pb-16 sm:pt-12 sm:pb-20 lg:py-12">
+      <div className="w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 pt-8 pb-16 sm:pt-12 sm:pb-20 lg:py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-14 items-center">
           {/* Brand Visual First: appears on top on mobile and on the left on desktop */}
           <div className="lg:col-span-7">
             <motion.div
               initial={{
                 opacity: 0,
-                clipPath: 'inset(0 0 8% 0 round 18px)',
+                clipPath: 'inset(0 0 8% 0 round 20px)',
                 transform: 'scale(1.025)',
               }}
               animate={{
                 opacity: 1,
-                clipPath: 'inset(0 0 0% 0 round 18px)',
+                clipPath: 'inset(0 0 0% 0 round 20px)',
                 transform: 'scale(1)',
               }}
               transition={{ duration: 0.7, delay: 0.04, ease: EASE_OUT }}
-              className="relative rounded-[20px] overflow-hidden bg-[#0B1524] ring-1 ring-[#0B1524]/10 shadow-[0_24px_54px_-24px_rgba(4,37,72,0.38)] aspect-[16/10] lg:aspect-[16/10.5]"
+              className="relative rounded-[20px] overflow-hidden bg-[#EFECE6] ring-1 ring-[#0B1524]/10 shadow-[0_24px_54px_-24px_rgba(4,37,72,0.34)] aspect-square sm:aspect-[5/4] lg:aspect-auto lg:h-[560px] xl:h-[600px]"
             >
               <img
                 src={HERO_BRAND_IMAGE}
-                alt="Marca About Cleaning em relevo azul sobre superfície arquitetônica clara"
-                className="w-full h-full object-cover object-[86%_center]"
+                alt="Placa externa circular About Cleaning em fachada de pedra"
+                className="w-full h-full object-cover object-center"
                 fetchPriority="high"
               />
             </motion.div>
