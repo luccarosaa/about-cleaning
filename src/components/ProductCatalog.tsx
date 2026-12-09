@@ -62,7 +62,7 @@ function FlippableProductCard({
                 {product.name}
               </h3>
 
-              <p className="mt-3 text-[14.5px] text-[#475569] leading-[1.65]">
+              <p className="mt-3 text-[14.5px] text-[#475569] leading-[1.65] line-clamp-4 min-h-[6.6em]">
                 {product.summary}
               </p>
             </div>
@@ -94,9 +94,9 @@ function FlippableProductCard({
           <div className="flip-card-face flip-card-back surface-card rounded-2xl p-6 sm:p-7 absolute inset-0 flex flex-col justify-between bg-white">
             <div className="flex items-center justify-between gap-3">
               <span className="text-[14px] font-semibold text-[#042548]">
-                {product.brandName}
+                {product.name}
               </span>
-              <span className="text-[12px] font-medium text-[#94A3B8] tabular-nums">
+              <span className="text-[12px] font-medium text-[#94A3B8] tabular-nums shrink-0">
                 {product.index}
               </span>
             </div>

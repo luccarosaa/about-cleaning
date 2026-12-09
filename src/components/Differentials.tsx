@@ -4,7 +4,7 @@ import { ArrowUpRight, ExternalLink, Star } from 'lucide-react';
 import { GOOGLE_MAPS_URL } from '../utils/whatsapp';
 import { EASE_OUT, VIEWPORT_ONCE } from '../utils/motion';
 
-const EDITORIAL_IMAGE = './assets/editorial-hospitality.jpg';
+const EDITORIAL_IMAGE = './assets/store-showcase.jpg';
 
 const SEGMENTS = [
   'Hotéis e pousadas',
@@ -36,7 +36,7 @@ interface DifferentialsProps {
 
 function CountUpFigure({ target }: { target: number }) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const isInView = useInView(ref, { once: true, margin: '-40px' });
+  const isInView = useInView(ref, { once: false, amount: 0.35 });
   const shouldReduceMotion = useReducedMotion();
   const [value, setValue] = useState<number>(shouldReduceMotion ? target : 0);
 
@@ -45,16 +45,20 @@ function CountUpFigure({ target }: { target: number }) {
       setValue(target);
       return;
     }
-    if (!isInView) return;
+
+    if (!isInView) {
+      setValue(0);
+      return;
+    }
 
     let rafId = 0;
-    const duration = 900;
+    const duration = 1700;
     const startTime = performance.now();
 
     const tick = (now: number) => {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      // Cubic ease-out
+      // Smooth cubic ease-out
       const eased = 1 - Math.pow(1 - progress, 3);
       setValue(Math.round(target * eased));
 
@@ -101,7 +105,7 @@ export function Differentials({ onSelectSegment }: DifferentialsProps) {
   return (
     <section id="empresa" className="bg-[#F7F6F2] py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Top Editorial Split: Story + Architectural Hospitality Photograph */}
+        {/* Top Editorial Split: Story + Authentic Brand Linen & Tag Photograph */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <motion.div
             initial={{ opacity: 0, transform: 'translateY(12px)' }}
@@ -147,19 +151,13 @@ export function Differentials({ onSelectSegment }: DifferentialsProps) {
             className="lg:col-span-6"
           >
             <div className="surface-card rounded-2xl p-2 sm:p-2.5 bg-white">
-              <div className="rounded-[12px] overflow-hidden aspect-[4/3] bg-[#EFECE6]">
+              <div className="rounded-[12px] overflow-hidden aspect-[3/2] bg-[#EFECE6]">
                 <img
                   src={EDITORIAL_IMAGE}
-                  alt="Ambiente de hotelaria em Campos do Jordão com acabamento impecável e insumos profissionais de limpeza"
+                  alt="Etiqueta About Cleaning sobre linho claro"
                   loading="lazy"
                   className="w-full h-full object-cover"
                 />
-              </div>
-              <div className="px-3.5 pt-3 pb-1.5 flex items-center justify-between gap-4 text-[12px] text-[#64748B]">
-                <span className="font-medium text-[#042548]">
-                  Cuidado técnico para hotelaria, gastronomia e residências
-                </span>
-                <span className="tabular-nums shrink-0">Serra da Mantiqueira</span>
               </div>
             </div>
           </motion.div>

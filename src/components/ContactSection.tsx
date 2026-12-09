@@ -18,7 +18,6 @@ import {
   FACEBOOK_URL,
   GOOGLE_MAPS_EMBED_URL,
   GOOGLE_MAPS_URL,
-  INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
   MERCADO_LIVRE_URL,
   WHATSAPP_DISPLAY,
@@ -235,15 +234,15 @@ export function ContactSection({ prefilledSegment = null }: ContactSectionProps)
                 </div>
               </dl>
 
-              {/* Official Channels */}
-              <div className="mt-4 pt-4 border-t border-[#0B1524]/6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12.5px] font-medium text-[#475569]">
+              {/* Official Channels — centered, clean Instagram label */}
+              <div className="mt-4 pt-4 border-t border-[#0B1524]/6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[12.5px] font-medium text-[#475569]">
                 <a
                   href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#042548] transition-colors"
                 >
-                  Instagram ({INSTAGRAM_HANDLE})
+                  Instagram
                 </a>
                 <span className="text-[#0B1524]/20" aria-hidden="true">
                   /
@@ -295,9 +294,10 @@ export function ContactSection({ prefilledSegment = null }: ContactSectionProps)
             </div>
           </div>
 
-          {/* Right: Clean Quote Form */}
-          <div className="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 lg:p-9 flex flex-col justify-between">
-            <div>
+          {/* Right: 2 Separate Cards (Quote Form Card + 01/02/03 Steps Card) */}
+          <div className="lg:col-span-7 flex flex-col gap-6">
+            {/* Card 1: Clean Quote Form */}
+            <div className="surface-card rounded-2xl p-6 sm:p-8 lg:p-9 flex-1">
               <h3 className="text-[18px] font-semibold tracking-[-0.018em] text-[#042548]">
                 Solicite uma Cotação
               </h3>
@@ -409,18 +409,14 @@ export function ContactSection({ prefilledSegment = null }: ContactSectionProps)
                   )}
                 </div>
 
-                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="pt-2 flex justify-center">
                   <button
                     type="submit"
-                    className="btn-tactile inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#128C4A] hover:bg-[#0E723C] text-white text-[15px] font-semibold whitespace-nowrap cursor-pointer shadow-[0_10px_22px_-10px_rgba(18,140,74,0.6)]"
+                    className="btn-tactile inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#128C4A] hover:bg-[#0E723C] text-white text-[15px] font-semibold whitespace-nowrap cursor-pointer shadow-[0_10px_22px_-10px_rgba(18,140,74,0.6)]"
                   >
                     <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Enviar solicitação</span>
                   </button>
-
-                  <p className="text-[12.5px] text-[#64748B] tabular-nums">
-                    Atendimento direto: {WHATSAPP_DISPLAY}
-                  </p>
                 </div>
               </form>
 
@@ -468,25 +464,33 @@ export function ContactSection({ prefilledSegment = null }: ContactSectionProps)
               </AnimatePresence>
             </div>
 
-            {/* Concise process footer to balance card rhythm */}
-            <div className="mt-8 pt-6 border-t border-[#0B1524]/6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-[12.5px]">
-              <div>
-                <p className="font-semibold text-[#042548] tabular-nums">01 · Envio rápido</p>
-                <p className="mt-0.5 text-[#64748B] leading-snug">
-                  Sua solicitação já chega organizada no atendimento.
-                </p>
-              </div>
-              <div>
-                <p className="font-semibold text-[#042548] tabular-nums">02 · Consultoria</p>
-                <p className="mt-0.5 text-[#64748B] leading-snug">
-                  Indicamos diluições e condições por volume.
-                </p>
-              </div>
-              <div>
-                <p className="font-semibold text-[#042548] tabular-nums">03 · Entrega</p>
-                <p className="mt-0.5 text-[#64748B] leading-snug">
-                  Logística ágil na serra e envio para todo o Brasil.
-                </p>
+            {/* Card 2: Standalone 01 · 02 · 03 Steps Card */}
+            <div className="surface-card rounded-2xl p-6 sm:p-7">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 text-[13px]">
+                <div>
+                  <p className="font-semibold text-[#042548] tabular-nums">
+                    01 · Envio rápido
+                  </p>
+                  <p className="mt-1 text-[#64748B] leading-snug">
+                    Sua solicitação já chega organizada no atendimento.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-semibold text-[#042548] tabular-nums">
+                    02 · Consultoria
+                  </p>
+                  <p className="mt-1 text-[#64748B] leading-snug">
+                    Indicamos diluições e condições por volume.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-semibold text-[#042548] tabular-nums">
+                    03 · Entrega
+                  </p>
+                  <p className="mt-1 text-[#64748B] leading-snug">
+                    Logística ágil na serra e envio para todo o Brasil.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
