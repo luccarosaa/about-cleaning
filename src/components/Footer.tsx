@@ -1,0 +1,138 @@
+import {
+  COMPANY_ADDRESS,
+  COMPANY_EMAIL,
+  COMPANY_HOURS,
+  FACEBOOK_URL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  MERCADO_LIVRE_URL,
+  WHATSAPP_DISPLAY,
+  getGeneralQuoteUrl,
+} from '../utils/whatsapp';
+
+const BRAND_ICON = '/assets/aistudio/qt_q_95_81857992.webp';
+
+export function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="bg-[#074C8E] text-white/90">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
+          {/* Brand summary */}
+          <div className="md:col-span-5 space-y-3">
+            <a href="#inicio" className="inline-flex items-center gap-2.5">
+              <img
+                src={BRAND_ICON}
+                alt="Ícone About Cleaning"
+                className="w-9 h-9 rounded object-cover border border-white/20 shrink-0"
+              />
+              <span className="font-display text-xl font-medium tracking-wide text-white">
+                About Cleaning
+              </span>
+            </a>
+            <p className="text-sm text-white/80 leading-relaxed max-w-sm">
+              Produtos e equipamentos de limpeza profissional e residencial em Campos do
+              Jordão - SP.
+            </p>
+            <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/85">
+              <a
+                href={MERCADO_LIVRE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#FFE600] hover:underline font-semibold"
+              >
+                Mercado Livre
+              </a>
+              <span className="text-white/40" aria-hidden="true">
+                ·
+              </span>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors"
+              >
+                Instagram ({INSTAGRAM_HANDLE})
+              </a>
+              <span className="text-white/40" aria-hidden="true">
+                ·
+              </span>
+              <a
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors"
+              >
+                Facebook
+              </a>
+            </div>
+          </div>
+
+          {/* Quick navigation */}
+          <div className="md:col-span-3 space-y-3">
+            <h3 className="font-display text-sm font-semibold tracking-wide text-white">
+              Navegação
+            </h3>
+            <ul className="space-y-2 text-sm text-white/80">
+              <li>
+                <a href="#inicio" className="hover:text-white transition-colors">
+                  Início
+                </a>
+              </li>
+              <li>
+                <a href="#marcas" className="hover:text-white transition-colors">
+                  Marcas
+                </a>
+              </li>
+              <li>
+                <a href="#empresa" className="hover:text-white transition-colors">
+                  A Empresa
+                </a>
+              </li>
+              <li>
+                <a href="#contato" className="hover:text-white transition-colors">
+                  Contato
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Essential contact details */}
+          <div className="md:col-span-4 space-y-3">
+            <h3 className="font-display text-sm font-semibold tracking-wide text-white">
+              Atendimento
+            </h3>
+            <ul className="space-y-2 text-sm text-white/80">
+              <li>{COMPANY_ADDRESS}</li>
+              <li className="tabular-nums">{COMPANY_HOURS}</li>
+              <li>
+                <a
+                  href={getGeneralQuoteUrl('Rodapé')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white hover:underline font-medium tabular-nums"
+                >
+                  WhatsApp: {WHATSAPP_DISPLAY}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${COMPANY_EMAIL}`}
+                  className="hover:text-white transition-colors break-all"
+                >
+                  {COMPANY_EMAIL}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-white/70">
+          <p>Copyright © {currentYear} About Cleaning. Todos os direitos reservados.</p>
+          <p>Alameda Jonas Talaysis, 300 - Atalaia · Campos do Jordão - SP</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

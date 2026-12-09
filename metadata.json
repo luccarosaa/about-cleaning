@@ -1,0 +1,6 @@
+{
+  "name": "About Cleaning",
+  "description": "Distribuição e fornecimento de produtos de limpeza profissional e residencial em Campos do Jordão - SP. Solicite sua cotação pelo WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
